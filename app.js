@@ -53,7 +53,7 @@ document.addEventListener('mousemove', (e) => {
 const canvas = document.getElementById('robotCanvas');
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
-camera.position.set(0, 1.0, window.innerWidth < 768 ? 7.6 : 6.0);
+camera.position.set(0, 0.8, window.innerWidth < 768 ? 8.2 : 6.0);
 
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
 renderer.setSize(canvas.clientWidth, canvas.clientHeight);
