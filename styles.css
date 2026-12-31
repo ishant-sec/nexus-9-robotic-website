@@ -1,11 +1,11 @@
 :root {
-  --bg: #05050a;
-  --card: rgba(15, 18, 35, 0.75);
-  --neon-blue: #00f3ff;
-  --neon-purple: #bc13fe;
-  --neon-green: #00ff88;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
+  --bg: #f4f7fb;
+  --card: rgba(255, 255, 255, 0.88);
+  --neon-blue: #0077ff;
+  --neon-purple: #7c3aed;
+  --neon-green: #059669;
+  --text: #0f172a;
+  --muted: #475569;
 }
 
 * {
@@ -20,7 +20,7 @@ html {
 }
 
 body {
-  background: radial-gradient(circle at top right, #16092b, var(--bg) 60%);
+  background: radial-gradient(circle at top right, #e0e7ff, var(--bg) 60%);
   color: var(--text);
   min-height: 100vh;
   overflow-x: hidden;
@@ -70,9 +70,9 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 16px 6%;
-  background: rgba(5, 5, 10, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+  border-bottom: 1px solid rgba(0, 119, 255, 0.15);
 }
 .logo {
   font-size: 1.5rem;
@@ -113,9 +113,9 @@ body {
   border: none;
 }
 .btn-primary {
-  background: linear-gradient(135deg, var(--neon-blue), #0088ff);
-  color: #020617;
-  box-shadow: 0 0 15px rgba(0, 243, 255, 0.35);
+  background: linear-gradient(135deg, var(--neon-blue), #2563eb);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 119, 255, 0.28);
 }
 .btn-purple {
   background: linear-gradient(135deg, var(--neon-purple), #7c3aed);
@@ -130,7 +130,16 @@ body {
 .btn-primary:hover, .btn-purple:hover, .btn-outline:hover {
   transform: translateY(-2px);
 }
-.full-width { width: 100%; }
+@keyframes btnVibrate {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-2px, -1px); }
+  80% { transform: translate(2px, 1px); }
+}
+.vibrate-tap {
+  animation: btnVibrate 0.22s linear;
+}
 
 /* Hero */
 .hero {

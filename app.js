@@ -1,3 +1,13 @@
+// Tactile Vibration on Every Button
+document.querySelectorAll('button').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if (navigator.vibrate) navigator.vibrate(35);
+    btn.classList.remove('vibrate-tap');
+    void btn.offsetWidth;
+    btn.classList.add('vibrate-tap');
+  });
+});
+
 // Loader
 window.addEventListener('load', () => {
   setTimeout(() => {
@@ -44,54 +54,85 @@ scene.add(purpleLight);
 const robot = new THREE.Group();
 scene.add(robot);
 
-const bodyMat = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.75, roughness: 0.25 });
-const neonMat = new THREE.MeshStandardMaterial({ color: 0x00f3ff, emissive: 0x00f3ff, emissiveIntensity: 1.5 });
-const purpleMat = new THREE.MeshStandardMaterial({ color: 0xbc13fe, emissive: 0xbc13fe, emissiveIntensity: 1.0 });
+const bodyMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.25, roughness: 0.18 });
+const darkMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.4, roughness: 0.3 });
+const neonMat = new THREE.MeshStandardMaterial({ color: 0x00f3ff, emissive: 0x00f3ff, emissiveIntensity: 1.8 });
+const purpleMat = new THREE.MeshStandardMaterial({ color: 0xbc13fe, emissive: 0xbc13fe, emissiveIntensity: 1.2 });
 
-// Torso
-const torso = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.7, 0.9), bodyMat);
+// Rounded Glossy White Torso
+const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.78, 1.35, 32), bodyMat);
 robot.add(torso);
 
-// Core Reactor
-const core = new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 24), neonMat);
-core.position.set(0, 0.1, 0.45);
-robot.add(core);
+// Chest Badge
+const core = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.14), darkMat);
+core.position.set(0, 0.1, 0.72);
+const coreGlow = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), purpleMat);
+coreGlow.position.set(0, 0.1, 0.78);
+robot.add(core, coreGlow);
 
-// Head
+// Cute Rounded Head + Dark Visor
 const headGroup = new THREE.Group();
-headGroup.position.set(0, 1.35, 0);
-const head = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.85, 0.85), bodyMat);
+headGroup.position.set(0, 1.32, 0);
+const head = new THREE.Mesh(new THREE.SphereGeometry(0.78, 32, 32), bodyMat);
+head.scale.set(1.15, 0.9, 0.95);
 headGroup.add(head);
 
-// 3D Eyes
-const eyeGeo = new THREE.SphereGeometry(0.11, 16, 16);
-const leftEye = new THREE.Mesh(eyeGeo, neonMat);
-leftEye.position.set(-0.24, 0.08, 0.43);
-const rightEye = new THREE.Mesh(eyeGeo, neonMat);
-rightEye.position.set(0.24, 0.08, 0.43);
-headGroup.add(leftEye, rightEye);
+const visor = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.62, 0.25), darkMat);
+visor.position.set(0, 0.02, 0.64);
+headGroup.add(visor);
 
-// Antenna
-const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.45), purpleMat);
-antenna.position.set(0, 0.65, 0);
-headGroup.add(antenna);
+// Glowing Cyan Eyes & Smile
+const eyeGeo = new THREE.TorusGeometry(0.12, 0.035, 12, 24, Math.PI);
+const leftEye = new THREE.Mesh(eyeGeo, neonMat);
+leftEye.position.set(-0.26, 0.06, 0.76);
+const rightEye = new THREE.Mesh(eyeGeo, neonMat);
+rightEye.position.set(0.26, 0.06, 0.76);
+const smile = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.028, 12, 24, Math.PI), neonMat);
+smile.rotation.z = Math.PI;
+smile.position.set(0, -0.06, 0.76);
+headGroup.add(leftEye, rightEye, smile);
+
+// Glowing Cyan Ear-Pods
+const earGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.16, 24);
+const leftEar = new THREE.Mesh(earGeo, neonMat);
+leftEar.rotation.z = Math.PI / 2;
+leftEar.position.set(-0.92, 0.02, 0);
+const rightEar = new THREE.Mesh(earGeo, neonMat);
+rightEar.rotation.z = Math.PI / 2;
+rightEar.position.set(0.92, 0.02, 0);
+headGroup.add(leftEar, rightEar);
+
+// Glowing Antenna Bulb
+const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.42), bodyMat);
+antenna.position.set(0, 0.86, 0);
+const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), neonMat);
+bulb.position.set(0, 1.1, 0);
+headGroup.add(antenna, bulb);
 robot.add(headGroup);
 
-// Arms
-const armGeo = new THREE.BoxGeometry(0.32, 1.2, 0.32);
+// Rounded Arms
+const armGeo = new THREE.CylinderGeometry(0.16, 0.18, 0.95, 20);
 const leftArm = new THREE.Mesh(armGeo, bodyMat);
-leftArm.position.set(-0.98, 0.1, 0);
+leftArm.position.set(-0.95, 0.05, 0);
 const rightArm = new THREE.Mesh(armGeo, bodyMat);
-rightArm.position.set(0.98, 0.1, 0);
+rightArm.position.set(0.95, 0.05, 0);
 robot.add(leftArm, rightArm);
 
-// Legs
-const legGeo = new THREE.BoxGeometry(0.38, 1.1, 0.42);
+// Rounded Legs
+const legGeo = new THREE.CylinderGeometry(0.2, 0.22, 0.85, 20);
 const leftLeg = new THREE.Mesh(legGeo, bodyMat);
-leftLeg.position.set(-0.38, -1.45, 0);
+leftLeg.position.set(-0.36, -1.05, 0.15);
 const rightLeg = new THREE.Mesh(legGeo, bodyMat);
-rightLeg.position.set(0.38, -1.45, 0);
+rightLeg.position.set(0.36, -1.05, 0.15);
 robot.add(leftLeg, rightLeg);
+
+// Glowing Cyan Base Platform
+const basePlatform = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.55, 0.12, 36), darkMat);
+basePlatform.position.set(0, -1.52, 0);
+const baseRing = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.045, 12, 48), neonMat);
+baseRing.rotation.x = Math.PI / 2;
+baseRing.position.set(0, -1.46, 0);
+robot.add(basePlatform, baseRing);
 
 // Controls State
 let autoRotate = true;
