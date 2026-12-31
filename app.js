@@ -309,32 +309,76 @@ if (canvas2) {
   const bot2 = new THREE.Group();
   scene2.add(bot2);
 
-  const cBodyMat = new THREE.MeshStandardMaterial({ color: 0x1e1b4b, metalness: 0.7, roughness: 0.25 });
-  const cGlowMat = new THREE.MeshStandardMaterial({ color: 0xbc13fe, emissive: 0xbc13fe, emissiveIntensity: 1.4 });
-  const cEyeMat = new THREE.MeshStandardMaterial({ color: 0x00f3ff, emissive: 0x00f3ff, emissiveIntensity: 1.6 });
+  const cBodyMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.25, roughness: 0.18 });
+  const cDarkMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.4, roughness: 0.3 });
+  const cGlowMat = new THREE.MeshStandardMaterial({ color: 0xff4df0, emissive: 0xff4df0, emissiveIntensity: 1.6 });
+  const cEyeMat = new THREE.MeshStandardMaterial({ color: 0x00f3ff, emissive: 0x00f3ff, emissiveIntensity: 1.8 });
 
-  const cTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.55, 1.3, 16), cBodyMat);
+  // Cute Rounded White Torso
+  const cTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.65, 1.05, 32), cBodyMat);
   bot2.add(cTorso);
 
-  const cHead = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 24), cBodyMat);
-  cHead.position.set(0, 1.05, 0);
-  bot2.add(cHead);
+  // Cute Glowing Chest Heart/Core
+  const cChest = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), cGlowMat);
+  cChest.position.set(0, 0.08, 0.56);
+  bot2.add(cChest);
 
-  const cVisor = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.18, 0.2), cEyeMat);
-  cVisor.position.set(0, 1.08, 0.42);
-  bot2.add(cVisor);
+  // Cute Rounded Head + Dark Visor
+  const cHeadGroup = new THREE.Group();
+  cHeadGroup.position.set(0, 1.05, 0);
+  const cHead = new THREE.Mesh(new THREE.SphereGeometry(0.66, 32, 32), cBodyMat);
+  cHead.scale.set(1.15, 0.9, 0.95);
+  cHeadGroup.add(cHead);
 
-  const cRing = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.05, 12, 32), cGlowMat);
-  cRing.rotation.x = Math.PI / 2;
-  cRing.position.set(0, -0.7, 0);
-  bot2.add(cRing);
+  const cVisor = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.52, 0.22), cDarkMat);
+  cVisor.position.set(0, 0.02, 0.54);
+  cHeadGroup.add(cVisor);
 
-  const cArmGeo = new THREE.BoxGeometry(0.24, 0.9, 0.24);
+  // Happy Curved Eyes & Smile
+  const cLeftEye = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.03, 12, 24, Math.PI), cEyeMat);
+  cLeftEye.position.set(-0.22, 0.06, 0.65);
+  const cRightEye = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.03, 12, 24, Math.PI), cEyeMat);
+  cRightEye.position.set(0.22, 0.06, 0.65);
+  const cSmile = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.025, 12, 24, Math.PI), cGlowMat);
+  cSmile.rotation.z = Math.PI;
+  cSmile.position.set(0, -0.05, 0.65);
+  cHeadGroup.add(cLeftEye, cRightEye, cSmile);
+
+  // Glowing Pink Ear-Pods & Antenna Bulb
+  const cEarGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.14, 24);
+  const cLeftEar = new THREE.Mesh(cEarGeo, cGlowMat);
+  cLeftEar.rotation.z = Math.PI / 2;
+  cLeftEar.position.set(-0.78, 0.02, 0);
+  const cRightEar = new THREE.Mesh(cEarGeo, cGlowMat);
+  cRightEar.rotation.z = Math.PI / 2;
+  cRightEar.position.set(0.78, 0.02, 0);
+  const cAnt = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.35), cBodyMat);
+  cAnt.position.set(0, 0.72, 0);
+  const cBulb = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 16), cGlowMat);
+  cBulb.position.set(0, 0.92, 0);
+  cHeadGroup.add(cLeftEar, cRightEar, cAnt, cBulb);
+  bot2.add(cHeadGroup);
+
+  // Cute Rounded Arms & Legs
+  const cArmGeo = new THREE.CylinderGeometry(0.13, 0.15, 0.75, 20);
   const cLeftArm = new THREE.Mesh(cArmGeo, cBodyMat);
-  cLeftArm.position.set(-0.85, 0.1, 0);
+  cLeftArm.position.set(-0.78, 0.05, 0);
   const cRightArm = new THREE.Mesh(cArmGeo, cBodyMat);
-  cRightArm.position.set(0.85, 0.1, 0);
-  bot2.add(cLeftArm, cRightArm);
+  cRightArm.position.set(0.78, 0.05, 0);
+  const cLegGeo = new THREE.CylinderGeometry(0.16, 0.18, 0.65, 20);
+  const cLeftLeg = new THREE.Mesh(cLegGeo, cBodyMat);
+  cLeftLeg.position.set(-0.28, -0.82, 0.1);
+  const cRightLeg = new THREE.Mesh(cLegGeo, cBodyMat);
+  cRightLeg.position.set(0.28, -0.82, 0.1);
+  bot2.add(cLeftArm, cRightArm, cLeftLeg, cRightLeg);
+
+  // Glowing Base Platform
+  const cBase = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 0.1, 36), cDarkMat);
+  cBase.position.set(0, -1.2, 0);
+  const cRing = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.04, 12, 48), cGlowMat);
+  cRing.rotation.x = Math.PI / 2;
+  cRing.position.set(0, -1.15, 0);
+  bot2.add(cBase, cRing);
 
   let cEmote = 'idle';
   let t2 = 0;
