@@ -161,7 +161,31 @@ let isHovering = false;
 let isVibrating = false;
 let activeEmote = 'none';
 let isDragging = false;
+let isSleeping = false;
+let mouseNorm = { x: 0, y: 0 };
+let lastActivity = Date.now();
 let prevMouse = { x: 0, y: 0 };
+
+const overlayEl = document.getElementById('robotOverlay');
+function spawnEmoji(emoji, count = 3) {
+  if (!overlayEl) return;
+  for (let i = 0; i < count; i++) {
+    const span = document.createElement('span');
+    span.className = 'float-emoji';
+    span.textContent = emoji;
+    span.style.left = `${40 + Math.random() * 25}%`;
+    span.style.top = `${35 + Math.random() * 20}%`;
+    overlayEl.appendChild(span);
+    setTimeout(() => span.remove(), 1600);
+  }
+}
+
+window.addEventListener('mousemove', (e) => {
+  lastActivity = Date.now();
+  if (isSleeping) isSleeping = false;
+  mouseNorm.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouseNorm.y = -(e.clientY / window.innerHeight) * 2 + 1;
+});
 
 canvas.addEventListener('mousedown', (e) => {
   isDragging = true;
@@ -185,7 +209,21 @@ function animate() {
   requestAnimationFrame(animate);
   clock += 0.03;
 
-  if (autoRotate && !isDragging) {
+  if (Date.now() - lastActivity > 10000) {
+    isSleeping = true;
+  }
+
+  if (isSleeping) {
+    headGroup.rotation.x = THREE.MathUtils.lerp(headGroup.rotation.x, 0.35, 0.05);
+    headGroup.rotation.y = THREE.MathUtils.lerp(headGroup.rotation.y, 0, 0.05);
+    robot.position.y = Math.sin(clock * 1.2) * 0.04 - 0.1;
+    if (Math.random() < 0.015) spawnEmoji('😴', 1);
+  } else {
+    headGroup.rotation.y = THREE.MathUtils.lerp(headGroup.rotation.y, mouseNorm.x * 0.45, 0.08);
+    headGroup.rotation.x = THREE.MathUtils.lerp(headGroup.rotation.x, -mouseNorm.y * 0.25, 0.08);
+  }
+
+  if (autoRotate && !isDragging && !isSleeping) {
     robot.rotation.y += 0.01 * rotateSpeed;
   }
   if (isWaving) {
@@ -275,7 +313,8 @@ document.getElementById('btnDance').addEventListener('click', () => {
 });
 document.getElementById('btnHappy').addEventListener('click', () => {
   activeEmote = 'happy';
-  emoteStatusEl.textContent = 'HAPPY BOUNCE';
+  spawnEmoji('❤️', 5);
+  emoteStatusEl.textContent = 'HAPPY BOUNCE ❤️';
 });
 document.getElementById('btnSurge').addEventListener('click', () => {
   activeEmote = 'surge';
