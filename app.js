@@ -1,7 +1,26 @@
-// Tactile Vibration on Every Button
+// Tactile Vibration + Haptic Buzz Sound on Every Button
+let audioCtx = null;
+function playHapticBuzz() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(65, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.055);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.06);
+  } catch (e) {}
+}
+
 document.querySelectorAll('button').forEach((btn) => {
   btn.addEventListener('click', () => {
-    if (navigator.vibrate) navigator.vibrate(35);
+    if (navigator.vibrate) navigator.vibrate([40, 20, 40]);
+    playHapticBuzz();
     btn.classList.remove('vibrate-tap');
     void btn.offsetWidth;
     btn.classList.add('vibrate-tap');
