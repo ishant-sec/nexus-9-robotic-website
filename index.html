@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS-9 // Futuristic Robotics & AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <!-- Futuristic Loader -->
+  <div id="loader" class="loader">
+    <div class="loader-ring"></div>
+    <p class="loader-text">INITIALIZING NEXUS-9 CORE...</p>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">NEXUS<span>-9</span></div>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#assistant">AI Assistant</a>
+      <a href="#lab">Robot Lab</a>
+      <a href="#control">Control Panel</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="voiceWelcomeBtn" class="btn-outline" title="Hear Robot Welcome">🎙️ Welcome</button>
+    </div>
+  </header>
+
+  <!-- Hero / Home Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="badge">AUTONOMOUS AI &amp; ROBOTICS</div>
+      <h1>Meet <span class="neon-text">NEXUS-9</span>,<br />Your Interactive 3D Robot</h1>
+      <p>
+        Black, Neon Blue &amp; Purple futuristic robotics platform featuring real-time 3D rendering,
+        mouse-tracking eyes, voice commands, AI chat, and live motion controls.
+      </p>
+      <div class="hero-buttons">
+        <a href="#control" class="btn-primary">⚙️ Open Control Panel</a>
+        <a href="#assistant" class="btn-outline">🧠 Talk to AI</a>
+      </div>
+      <!-- Mouse-following Robot Eyes Widget -->
+      <div class="eyes-widget">
+        <span class="eyes-label">OPTICAL TRACKING:</span>
+        <div class="robot-face">
+          <div class="eye"><div class="pupil" id="pupilLeft"></div></div>
+          <div class="eye"><div class="pupil" id="pupilRight"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-3d">
+      <canvas id="robotCanvas"></canvas>
+      <div class="canvas-hint">🖱️ Drag to rotate 3D Robot • Scroll to zoom</div>
+    </div>
+  </section>
+
+  <!-- AI Assistant & Voice Section -->
+  <section id="assistant" class="section">
+    <h2 class="section-title">🧠 AI Chatbot &amp; <span>🎙️ Voice Assistant</span></h2>
+    <div class="assistant-container glass-card">
+      <div id="chatBox" class="chat-box">
+        <div class="msg bot">
+          <strong>NEXUS-9:</strong> Hello! Main NEXUS-9 hoon. Aap mujhse text ya voice se baat kar sakte hain. Try saying "rotate", "wave", or ask about robotics!
+        </div>
+      </div>
+      <div class="chat-controls">
+        <input type="text" id="chatInput" placeholder="Ask NEXUS-9 anything..." />
+        <button id="sendBtn" class="btn-primary">Send</button>
+        <button id="micBtn" class="btn-purple" title="Voice Command">🎙️ Speak</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Robot Lab Section -->
+  <section id="lab" class="section">
+    <h2 class="section-title">🔬 Robot <span>Lab</span></h2>
+    <div class="grid-3">
+      <div class="glass-card lab-card">
+        <div class="card-icon">🤖</div>
+        <h3>NEXUS-9 Humanoid</h3>
+        <p>Bipedal autonomous unit with 28 DOF, neural vision, and voice synthesis.</p>
+        <button class="btn-outline select-robot" data-color="0x00f3ff">Load Cyan Core</button>
+      </div>
+      <div class="glass-card lab-card">
+        <div class="card-icon">🦾</div>
+        <h3>TITAN-X Arm</h3>
+        <p>6-axis industrial robotic manipulator for precision assembly &amp; welding.</p>
+        <button class="btn-outline select-robot" data-color="0xbc13fe">Load Purple Core</button>
+      </div>
+      <div class="glass-card lab-card">
+        <div class="card-icon">🛸</div>
+        <h3>AERO-DRONE V4</h3>
+        <p>Autonomous LiDAR-equipped quadrotor for indoor &amp; outdoor mapping.</p>
+        <button class="btn-outline select-robot" data-color="0x00ff88">Load Emerald Core</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Control Panel / Dashboard -->
+  <section id="control" class="section">
+    <h2 class="section-title">⚙️ Robot <span>Control Panel</span></h2>
+    <div class="control-grid">
+      <div class="glass-card">
+        <h3>Movement &amp; Actuators</h3>
+        <div class="btn-group">
+          <button id="btnRotate" class="btn-primary">🔄 Toggle Auto-Rotate</button>
+          <button id="btnWave" class="btn-purple">👋 Wave Arms</button>
+          <button id="btnJump" class="btn-outline">⚡ Hover Boost</button>
+          <button id="btnReset" class="btn-outline">🔁 Reset Pose</button>
+        </div>
+        <div class="slider-group">
+          <label for="speedSlider">Rotation Speed: <span id="speedVal">1.0x</span></label>
+          <input type="range" id="speedSlider" min="0" max="3" step="0.1" value="1" />
+        </div>
+      </div>
+      <div class="glass-card telemetry">
+        <h3>Live Telemetry</h3>
+        <div class="stat-row"><span>Core Temp:</span><span class="neon-blue">38.4 °C</span></div>
+        <div class="stat-row"><span>Battery:</span><span class="neon-green">94%</span></div>
+        <div class="stat-row"><span>AI Latency:</span><span class="neon-purple">12 ms</span></div>
+        <div class="stat-row"><span>Status:</span><span id="robotStatus" class="neon-blue">ONLINE // READY</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <h2 class="section-title">🚀 Robotics <span>Projects</span></h2>
+    <div class="grid-3">
+      <div class="glass-card">
+        <h3>Autonomous Swarm</h3>
+        <p>Multi-agent coordination using decentralized mesh networking and SLAM.</p>
+      </div>
+      <div class="glass-card">
+        <h3>Neural Prosthetics</h3>
+        <p>EMG-controlled bionic limbs with real-time tactile feedback loops.</p>
+      </div>
+      <div class="glass-card">
+        <h3>Mars Rover Sim</h3>
+        <p>Physics-accurate terrain navigation and obstacle avoidance in Three.js.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <h2 class="section-title">🌐 About <span>NEXUS-9</span></h2>
+    <div class="glass-card about-card">
+      <p>
+        NEXUS-9 is a next-generation web robotics interface combining <strong>Three.js 3D graphics</strong>,
+        <strong>Web Speech API</strong> voice interaction, and real-time telemetry dashboards in a responsive
+        dark neon-blue &amp; purple UI.
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 NEXUS-9 Robotics // Built with HTML, CSS, JS &amp; Three.js</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
