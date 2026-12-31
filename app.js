@@ -203,6 +203,21 @@ canvas.addEventListener('wheel', (e) => {
   camera.position.z = Math.min(10, Math.max(3, camera.position.z + e.deltaY * 0.005));
 }, { passive: false });
 
+// Mobile Touch Drag
+canvas.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 1) {
+    isDragging = true;
+    prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }
+}, { passive: true });
+canvas.addEventListener('touchmove', (e) => {
+  if (!isDragging || e.touches.length !== 1) return;
+  robot.rotation.y += (e.touches[0].clientX - prevMouse.x) * 0.012;
+  robot.rotation.x += (e.touches[0].clientY - prevMouse.y) * 0.012;
+  prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+}, { passive: true });
+canvas.addEventListener('touchend', () => (isDragging = false));
+
 // Animation Loop
 let clock = 0;
 function animate() {
@@ -501,6 +516,28 @@ function handleCommand(input) {
   } else if (q.includes('wave')) {
     isWaving = true;
     reply = 'Waving my right arm! Hello!';
+  } else if (q.includes('dance')) {
+    activeEmote = 'dance';
+    emoteStatusEl.textContent = 'DANCE EMOTE';
+    reply = 'Dancing! Watch my moves!';
+  } else if (q.includes('vibrate')) {
+    isVibrating = !isVibrating;
+    emoteStatusEl.textContent = isVibrating ? 'VIBRATING' : 'IDLE';
+    reply = isVibrating ? 'Vibration mode activated!' : 'Vibration stopped.';
+  } else if (q.includes('happy')) {
+    activeEmote = 'happy';
+    spawnEmoji('❤️', 5);
+    emoteStatusEl.textContent = 'HAPPY BOUNCE ❤️';
+    reply = 'Yay! Feeling super happy!';
+  } else if (q.includes('sleep')) {
+    isSleeping = true;
+    reply = 'Going to sleep mode... Zzz.';
+  } else if (q.includes('stop')) {
+    isVibrating = false;
+    isWaving = false;
+    activeEmote = 'none';
+    emoteStatusEl.textContent = 'IDLE';
+    reply = 'All emotes stopped.';
   } else if (q.includes('hover') || q.includes('jump')) {
     isHovering = !isHovering;
     reply = isHovering ? 'Hover thrusters engaged!' : 'Hover thrusters disengaged.';

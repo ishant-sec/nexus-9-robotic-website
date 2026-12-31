@@ -475,7 +475,7 @@ body {
 }
 
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; padding: 28px 5%; gap: 20px; min-height: auto; }
-  .hero-3d { height: min(55vh, 380px); }
+  .hero { grid-template-columns: 1fr; padding: 20px 5%; gap: 18px; min-height: auto; }
+  .hero-3d { order: -1; height: min(48vh, 340px); }
   .nav-links { display: none; }
 }
