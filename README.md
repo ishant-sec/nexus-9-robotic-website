@@ -4,6 +4,8 @@ An interactive, futuristic 3D robotics showcase built with **HTML, CSS, JavaScri
 
 🌐 **Live Demo:** [https://ishant-sec.github.io/nexus-9-robotic-website/](https://ishant-sec.github.io/nexus-9-robotic-website/)
 
+[![NEXUS-9 Interactive 3D Robot Website](assets/screenshot.png)](https://ishant-sec.github.io/nexus-9-robotic-website/)
+
 ## ✨ Features
 - **3D Interactive Robots (Three.js):** Drag to rotate, scroll to zoom, and switch neon core colors.
 - **Mouse-Tracking Eyes & Head:** Both the optical tracking widget and 3D robot head follow your cursor.
