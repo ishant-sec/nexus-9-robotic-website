@@ -17,12 +17,13 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: #050510;
 }
 
 body {
-  background: radial-gradient(circle at 85% 15%, rgba(188, 19, 254, 0.1), transparent 40%),
-              radial-gradient(circle at 15% 85%, rgba(0, 243, 255, 0.08), transparent 40%),
-              var(--bg);
+  background-color: #050510;
+  background-image: radial-gradient(circle at 85% 15%, rgba(188, 19, 254, 0.08), transparent 40%),
+                    radial-gradient(circle at 15% 85%, rgba(0, 243, 255, 0.06), transparent 40%);
   color: var(--text);
   min-height: 100vh;
   overflow-x: hidden;
@@ -72,8 +73,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 16px 6%;
-  background: rgba(5, 5, 16, 0.96);
-  backdrop-filter: blur(14px);
+  background: #050510;
   border-bottom: 1px solid rgba(0, 243, 255, 0.22);
 }
 .logo {
