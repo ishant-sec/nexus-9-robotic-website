@@ -27,13 +27,13 @@ document.querySelectorAll('button').forEach((btn) => {
   });
 });
 
-// Loader
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    const loader = document.getElementById('loader');
-    if (loader) loader.classList.add('fade-out');
-  }, 600);
-});
+// Loader with max fallback timeout
+function hideLoader() {
+  const loader = document.getElementById('loader');
+  if (loader) loader.classList.add('fade-out');
+}
+window.addEventListener('load', () => setTimeout(hideLoader, 500));
+setTimeout(hideLoader, 1500);
 
 // Mouse-following 2D Robot Eyes
 document.addEventListener('mousemove', (e) => {
@@ -53,7 +53,7 @@ document.addEventListener('mousemove', (e) => {
 const canvas = document.getElementById('robotCanvas');
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
-camera.position.set(0, 1.2, 6);
+camera.position.set(0, 1.0, window.innerWidth < 768 ? 7.6 : 6.0);
 
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
 renderer.setSize(canvas.clientWidth, canvas.clientHeight);
@@ -493,7 +493,7 @@ function addMessage(sender, text, cls) {
 
 function handleCommand(input) {
   const q = input.toLowerCase();
-  let reply = 'Interesting! Main NEXUS-9 hoon — aap mujhe "rotate", "wave", "hover", ya "reset" bol sakte hain, ya robotics ke baare mein pooch sakte hain.';
+  let reply = 'I am NEXUS-9! Try commands like "rotate", "wave", "hover", or "reset".';
 
   if (q.includes('rotate')) {
     autoRotate = !autoRotate;
@@ -509,13 +509,32 @@ function handleCommand(input) {
     isWaving = false;
     isHovering = false;
     reply = 'All actuators reset to default pose.';
+  } else if (q.includes('who are you')) {
+    reply = 'I am NEXUS-9, an interactive 3D robotics assistant powered by Three.js and Web Speech API.';
   } else if (q.includes('hello') || q.includes('hi') || q.includes('namaste')) {
-    reply = 'Namaste! Welcome to NEXUS-9 Robotics. How can I assist you today?';
+    reply = 'Hello! Welcome to NEXUS-9 Robotics. How can I assist you today?';
   }
 
   addMessage('NEXUS-9', reply, 'bot');
   speak(reply);
 }
+
+// Suggestion Chips
+document.querySelectorAll('.chip-btn').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    const cmd = chip.dataset.cmd;
+    addMessage('You', cmd, 'user');
+    setTimeout(() => handleCommand(cmd), 200);
+  });
+});
+
+// Live Simulated Telemetry
+setInterval(() => {
+  const t = document.getElementById('statTemp');
+  const l = document.getElementById('statLatency');
+  if (t) t.textContent = `${(37.8 + Math.random() * 1.4).toFixed(1)} °C`;
+  if (l) l.textContent = `${Math.floor(10 + Math.random() * 6)} ms`;
+}, 2500);
 
 document.getElementById('sendBtn').addEventListener('click', () => {
   const val = chatInput.value.trim();

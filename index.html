@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXUS-9 // Futuristic Robotics & AI</title>
+  <title>NEXUS-9 // Futuristic Robotics &amp; AI</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+  <meta property="og:title" content="NEXUS-9 // Interactive 3D Robotics &amp; AI" />
+  <meta property="og:description" content="Interactive 3D robot website built with HTML, CSS, JavaScript and Three.js — AI chat, voice commands, robot controls and emotes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ishant-sec.github.io/nexus-9-robotic-website/" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
@@ -65,8 +70,14 @@
     <div class="assistant-container glass-card">
       <div id="chatBox" class="chat-box">
         <div class="msg bot">
-          <strong>NEXUS-9:</strong> Hello! Main NEXUS-9 hoon. Aap mujhse text ya voice se baat kar sakte hain. Try saying "rotate", "wave", or ask about robotics!
+          <strong>NEXUS-9:</strong> Hello! I am NEXUS-9. Talk to me via text or voice — try a command below!
         </div>
+      </div>
+      <div class="chat-chips">
+        <button class="chip-btn" data-cmd="Wave">👋 Wave</button>
+        <button class="chip-btn" data-cmd="Rotate">🔄 Rotate</button>
+        <button class="chip-btn" data-cmd="Hover">⚡ Hover</button>
+        <button class="chip-btn" data-cmd="Who are you?">🤖 Who are you?</button>
       </div>
       <div class="chat-controls">
         <input type="text" id="chatInput" placeholder="Ask NEXUS-9 anything..." />
@@ -119,10 +130,10 @@
         </div>
       </div>
       <div class="glass-card telemetry">
-        <h3>Live Telemetry</h3>
-        <div class="stat-row"><span>Core Temp:</span><span class="neon-blue">38.4 °C</span></div>
-        <div class="stat-row"><span>Battery:</span><span class="neon-green">94%</span></div>
-        <div class="stat-row"><span>AI Latency:</span><span class="neon-purple">12 ms</span></div>
+        <h3>Live Telemetry <span class="badge-sim">SIMULATED</span></h3>
+        <div class="stat-row"><span>Core Temp:</span><span id="statTemp" class="neon-blue">38.4 °C</span></div>
+        <div class="stat-row"><span>Battery:</span><span id="statBattery" class="neon-green">94%</span></div>
+        <div class="stat-row"><span>AI Latency:</span><span id="statLatency" class="neon-purple">12 ms</span></div>
         <div class="stat-row"><span>Status:</span><span id="robotStatus" class="neon-blue">ONLINE // READY</span></div>
       </div>
     </div>
@@ -133,15 +144,15 @@
     <h2 class="section-title">🚀 Robotics <span>Projects</span></h2>
     <div class="grid-3">
       <div class="glass-card">
-        <h3>Autonomous Swarm</h3>
+        <h3>Autonomous Swarm <span class="badge-sim">CONCEPT</span></h3>
         <p>Multi-agent coordination using decentralized mesh networking and SLAM.</p>
       </div>
       <div class="glass-card">
-        <h3>Neural Prosthetics</h3>
+        <h3>Neural Prosthetics <span class="badge-sim">CONCEPT</span></h3>
         <p>EMG-controlled bionic limbs with real-time tactile feedback loops.</p>
       </div>
       <div class="glass-card">
-        <h3>Mars Rover Sim</h3>
+        <h3>Mars Rover Sim <span class="badge-sim">CONCEPT</span></h3>
         <p>Physics-accurate terrain navigation and obstacle avoidance in Three.js.</p>
       </div>
     </div>
@@ -184,7 +195,7 @@
       </div>
       <div class="glass-card">
         <h3>TITAN-MINI Emote Controls</h3>
-        <p>Is second 3D robot par alag-alag movement emotes trigger karein:</p>
+        <p>Trigger expressive movement emotes on the companion 3D robot:</p>
         <div class="btn-group">
           <button id="cSpin" class="btn-primary">🌀 Spin Emote</button>
           <button id="cWave" class="btn-purple">👋 Wave Emote</button>
