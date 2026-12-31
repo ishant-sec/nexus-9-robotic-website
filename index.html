@@ -146,6 +146,22 @@
     </div>
   </section>
 
+  <!-- Vibrate & Emote Section -->
+  <section id="emotes" class="section">
+    <h2 class="section-title">📳 Vibrate Robot &amp; <span>Emote Movements</span></h2>
+    <div class="glass-card">
+      <p>Trigger live vibration and expressive emote animations on the 3D NEXUS-9 robot.</p>
+      <div class="btn-group">
+        <button id="btnVibrate" class="btn-primary">📳 Vibrate Robot</button>
+        <button id="btnDance" class="btn-purple">💃 Dance Emote</button>
+        <button id="btnHappy" class="btn-outline">🤩 Happy Bounce</button>
+        <button id="btnSurge" class="btn-outline">⚡ Power Surge</button>
+        <button id="btnStopEmote" class="btn-outline">🛑 Stop Emotes</button>
+      </div>
+      <p class="emote-status">Active Emote: <span id="emoteStatus" class="neon-blue">IDLE</span></p>
+    </div>
+  </section>
+
   <!-- About Section -->
   <section id="about" class="section">
     <h2 class="section-title">🌐 About <span>NEXUS-9</span></h2>
@@ -155,6 +171,28 @@
         <strong>Web Speech API</strong> voice interaction, and real-time telemetry dashboards in a responsive
         dark neon-blue &amp; purple UI.
       </p>
+    </div>
+  </section>
+
+  <!-- Companion Robot Section (Last) -->
+  <section id="companion" class="section">
+    <h2 class="section-title">🤖 Companion Robot &amp; <span>Movement Emotes</span></h2>
+    <div class="control-grid">
+      <div class="glass-card companion-3d">
+        <canvas id="robotCanvas2"></canvas>
+      </div>
+      <div class="glass-card">
+        <h3>TITAN-MINI Emote Controls</h3>
+        <p>Is second 3D robot par alag-alag movement emotes trigger karein:</p>
+        <div class="btn-group">
+          <button id="cSpin" class="btn-primary">🌀 Spin Emote</button>
+          <button id="cWave" class="btn-purple">👋 Wave Emote</button>
+          <button id="cJump" class="btn-outline">🦘 Jump Emote</button>
+          <button id="cShake" class="btn-outline">📳 Shake Emote</button>
+          <button id="cStop" class="btn-outline">🛑 Stop</button>
+        </div>
+        <p class="emote-status">Companion Status: <span id="companionStatus" class="neon-purple">READY</span></p>
+      </div>
     </div>
   </section>
 

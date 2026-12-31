@@ -346,6 +346,23 @@ body {
 .neon-purple { color: var(--neon-purple); }
 .neon-green { color: var(--neon-green); }
 
+.emote-status {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.companion-3d {
+  height: 340px;
+  padding: 0;
+  overflow: hidden;
+}
+#robotCanvas2 {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 /* Modal */
 .modal {
   position: fixed;
