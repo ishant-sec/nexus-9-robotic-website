@@ -1081,8 +1081,8 @@ if (solarCanvas) {
     const h = parent.clientHeight || 420;
     sCam.aspect = w / h;
     const isMob = w < 600;
-    if (typeof solarSystem !== 'undefined') solarSystem.scale.setScalar(isMob ? 0.68 : 1.0);
-    sCam.position.set(0, isMob ? 4.8 : 3.6, isMob ? 12.2 : 8.2);
+    if (typeof solarSystem !== 'undefined') solarSystem.scale.setScalar(isMob ? 0.65 : 1.0);
+    sCam.position.set(0, isMob ? 7.2 : 3.6, isMob ? 10.8 : 8.2);
     sCam.lookAt(0, 0, 0);
     sCam.updateProjectionMatrix();
     sRen.setSize(w, h, false);
@@ -1131,7 +1131,9 @@ if (solarCanvas) {
 
   const saturnTex = makeTex((ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#d4a373'); g.addColorStop(0.3, '#e9c46a'); g.addColorStop(0.6, '#c9965b'); g.addColorStop(1, '#e9c46a');
+    g.addColorStop(0, '#a47148'); g.addColorStop(0.2, '#e9c46a');
+    g.addColorStop(0.4, '#b07d4f'); g.addColorStop(0.6, '#d4a373');
+    g.addColorStop(0.8, '#8d5b34'); g.addColorStop(1, '#e9c46a');
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   });
 
@@ -1195,7 +1197,7 @@ if (solarCanvas) {
   saturnGroup.rotation.z = 0.42;
   const saturn = new THREE.Mesh(
     new THREE.SphereGeometry(0.52, 28, 28),
-    new THREE.MeshStandardMaterial({ map: saturnTex, roughness: 0.7 })
+    new THREE.MeshStandardMaterial({ map: saturnTex, roughness: 0.85, metalness: 0.0 })
   );
   const ring = new THREE.Mesh(
     new THREE.RingGeometry(0.66, 0.96, 64),
