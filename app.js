@@ -1070,7 +1070,7 @@ const solarCanvas = document.getElementById('solarCanvas');
 if (solarCanvas) {
   const sScene = new THREE.Scene();
   const sCam = new THREE.PerspectiveCamera(45, solarCanvas.clientWidth / solarCanvas.clientHeight, 0.1, 100);
-  sCam.position.set(0, 4.5, 9.5);
+  sCam.position.set(0, 3.8, 7.8);
   sCam.lookAt(0, 0, 0);
 
   const sRen = new THREE.WebGLRenderer({ canvas: solarCanvas, alpha: true, antialias: true });
@@ -1113,6 +1113,31 @@ if (solarCanvas) {
   saturnOrbit.add(saturn, ring);
   sScene.add(saturnOrbit);
 
+  // Little Stars in Solar System
+  const sStarGeo = new THREE.BufferGeometry();
+  const sStarPos = new Float32Array(320 * 3);
+  for (let i = 0; i < sStarPos.length; i++) sStarPos[i] = (Math.random() - 0.5) * 32;
+  sStarGeo.setAttribute('position', new THREE.BufferAttribute(sStarPos, 3));
+  sScene.add(new THREE.Points(sStarGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.06 })));
+
+  // Asteroid Belt / Space Rocks + 3D Meteors
+  const rockBelt = new THREE.Group();
+  const rockGeo = new THREE.DodecahedronGeometry(0.08, 0);
+  const rockMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85 });
+  for (let i = 0; i < 45; i++) {
+    const rock = new THREE.Mesh(rockGeo, rockMat);
+    const a = (i / 45) * Math.PI * 2;
+    const r = 5.1 + (Math.random() - 0.5) * 0.5;
+    rock.position.set(Math.cos(a) * r, (Math.random() - 0.5) * 0.35, Math.sin(a) * r);
+    rock.scale.setScalar(0.6 + Math.random() * 1.1);
+    rockBelt.add(rock);
+  }
+  sScene.add(rockBelt);
+
+  const sMeteor = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), new THREE.MeshBasicMaterial({ color: 0x00f3ff }));
+  sMeteor.position.set(8, 3, -2);
+  sScene.add(sMeteor);
+
   let solarVisible = true;
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((es) => { solarVisible = es[0].isIntersecting; }, { threshold: 0.05 }).observe(solarCanvas);
@@ -1126,6 +1151,10 @@ if (solarCanvas) {
     earth.rotation.y += 0.03;
     marsOrbit.rotation.y += 0.008;
     saturnOrbit.rotation.y += 0.005;
+    rockBelt.rotation.y += 0.006;
+    sMeteor.position.x -= 0.14;
+    sMeteor.position.y -= 0.06;
+    if (sMeteor.position.x < -9) sMeteor.position.set(9, 3 + Math.random() * 2, (Math.random() - 0.5) * 4);
     sRen.render(sScene, sCam);
   }
   animateSolar();
