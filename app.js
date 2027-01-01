@@ -1069,6 +1069,8 @@ document.getElementById('btnFull')?.addEventListener('click', () => {
 const solarCanvas = document.getElementById('solarCanvas');
 if (solarCanvas) {
   const sScene = new THREE.Scene();
+  const solarSystem = new THREE.Group();
+  sScene.add(solarSystem);
   const sCam = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
   const sRen = new THREE.WebGLRenderer({ canvas: solarCanvas, alpha: true, antialias: true });
   sRen.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -1132,9 +1134,6 @@ if (solarCanvas) {
     g.addColorStop(0, '#d4a373'); g.addColorStop(0.3, '#e9c46a'); g.addColorStop(0.6, '#c9965b'); g.addColorStop(1, '#e9c46a');
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   });
-
-  const solarSystem = new THREE.Group();
-  sScene.add(solarSystem);
 
   const sun = new THREE.Mesh(
     new THREE.SphereGeometry(0.85, 32, 32),
