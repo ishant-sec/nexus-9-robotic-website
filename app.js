@@ -1,14 +1,20 @@
-// Hanging Pull-Cord (Wooden Taar) Direct Theme Toggle
+// Hanging Pull-Cord (Wooden Taar) Swing on Touch/Hover & Direct Theme Toggle on Click
 const themeCord = document.getElementById('themeCord');
+function swingCord() {
+  if (!themeCord) return;
+  themeCord.classList.remove('swing');
+  void themeCord.offsetWidth;
+  themeCord.classList.add('swing');
+}
 if (themeCord) {
+  themeCord.addEventListener('pointerenter', swingCord);
+  themeCord.addEventListener('touchstart', swingCord, { passive: true });
   themeCord.addEventListener('click', () => {
     if (navigator.vibrate) navigator.vibrate([40, 20, 40]);
     playHapticBuzz();
     document.body.classList.toggle('light-theme');
     themeCord.classList.add('pulled');
-    themeCord.classList.remove('swing');
-    void themeCord.offsetWidth;
-    themeCord.classList.add('swing');
+    swingCord();
     setTimeout(() => themeCord.classList.remove('pulled'), 300);
   });
 }
