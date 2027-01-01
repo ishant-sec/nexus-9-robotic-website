@@ -382,6 +382,18 @@ body {
   overflow: hidden;
   z-index: 0;
 }
+.space-moon {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f8fafc, #cbd5e1 60%, #64748b);
+  box-shadow: 0 0 28px rgba(226, 232, 240, 0.45), inset -10px -8px 16px rgba(15, 23, 42, 0.35);
+  pointer-events: none;
+  z-index: 0;
+}
 .meteor {
   position: absolute;
   width: 2px;
