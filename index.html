@@ -9,7 +9,7 @@
   <meta property="og:description" content="Interactive 3D robot website built with HTML, CSS, JavaScript and Three.js — AI chat, voice commands, robot controls and emotes." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ishant-sec.github.io/nexus-9-robotic-website/" />
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="styles.css?v=27" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
@@ -18,6 +18,9 @@
     <div class="loader-ring"></div>
     <p class="loader-text">INITIALIZING NEXUS-9 CORE...</p>
   </div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scrollProgress" class="scroll-progress"></div>
 
   <!-- Welcome Greeting Toast -->
   <div id="welcomeToast" class="welcome-toast hidden">
@@ -213,6 +216,50 @@
     </div>
   </section>
 
+  <!-- Pro Lab & Arcade Section -->
+  <section id="prolab" class="section">
+    <h2 class="section-title">🚀 Pro Lab, Themes &amp; <span>Mini-Games</span></h2>
+    <div class="grid-3">
+      <div class="glass-card">
+        <h3>🎨 Customizer &amp; Modes</h3>
+        <div class="btn-group">
+          <label style="font-size:0.85rem;color:var(--muted);">Core Color: <input type="color" id="coreColorPicker" value="#00f3ff" /></label>
+          <button id="btnWireframe" class="btn-outline">🩻 X-Ray Mode</button>
+          <button id="btnBackflip" class="btn-purple">🤸 Backflip</button>
+          <button id="btnQuake" class="btn-outline">🌋 Quake</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn-outline theme-preset" data-preset="cyber">💖 Cyber</button>
+          <button class="btn-outline theme-preset" data-preset="matrix">💚 Matrix</button>
+          <button class="btn-outline theme-preset" data-preset="gold">💛 Gold</button>
+          <button class="btn-outline theme-preset" data-preset="default">🌑 Default</button>
+        </div>
+        <p class="emote-status">FPS: <span id="fpsCounter" class="neon-green">60</span> • Use <b>WASD + Space</b></p>
+      </div>
+
+      <div class="glass-card">
+        <h3>✊ Rock-Paper-Scissors</h3>
+        <p>Play against NEXUS-9!</p>
+        <div class="btn-group">
+          <button class="btn-outline rps-btn" data-move="Rock">🪨 Rock</button>
+          <button class="btn-outline rps-btn" data-move="Paper">📄 Paper</button>
+          <button class="btn-outline rps-btn" data-move="Scissors">✂️ Scissors</button>
+        </div>
+        <p id="rpsResult" class="emote-status">Pick a move!</p>
+      </div>
+
+      <div class="glass-card">
+        <h3>🧠 Fun Chat &amp; Achievements</h3>
+        <div class="btn-group">
+          <button id="btnJoke" class="btn-primary">😂 Tell Joke</button>
+          <button id="btnFact" class="btn-outline">💡 Tech Fact</button>
+          <button id="btnClearChat" class="btn-outline">🗑️ Clear Chat</button>
+        </div>
+        <p class="emote-status">Badges: <span id="badgeCount" class="neon-blue">🏆 1</span></p>
+      </div>
+    </div>
+  </section>
+
   <!-- About Section -->
   <section id="about" class="section">
     <h2 class="section-title">🌐 About <span>NEXUS-9</span></h2>
@@ -269,6 +316,6 @@
     <p>© <span id="footerYear">2027</span> NEXUS-9 Robotics // Built with HTML, CSS, JS &amp; Three.js</p>
   </footer>
 
-  <script src="app.js?v=26"></script>
+  <script src="app.js?v=27"></script>
 </body>
 </html>

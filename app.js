@@ -940,3 +940,84 @@ micBtn.addEventListener('click', () => {
   };
   recognition.start();
 });
+
+// Scroll Progress Bar
+window.addEventListener('scroll', () => {
+  const bar = document.getElementById('scrollProgress');
+  if (!bar) return;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : '0%';
+});
+
+// Pro Lab: Color Picker, X-Ray, Backflip, Quake, Theme Presets, WASD, RPS, Jokes/Facts, FPS
+const colorPicker = document.getElementById('coreColorPicker');
+if (colorPicker) {
+  colorPicker.addEventListener('input', (e) => {
+    const hex = parseInt(e.target.value.replace('#', ''), 16);
+    neonMat.color.setHex(hex);
+    neonMat.emissive.setHex(hex);
+  });
+}
+document.getElementById('btnWireframe')?.addEventListener('click', () => {
+  bodyMat.wireframe = !bodyMat.wireframe;
+  statusEl.textContent = bodyMat.wireframe ? 'X-RAY MODE 🩻' : 'ONLINE // READY';
+});
+document.getElementById('btnBackflip')?.addEventListener('click', () => {
+  let f = 0;
+  const flip = setInterval(() => {
+    f += 0.25;
+    robot.rotation.x = f;
+    if (f >= Math.PI * 2) { robot.rotation.x = 0; clearInterval(flip); }
+  }, 16);
+});
+document.getElementById('btnQuake')?.addEventListener('click', () => {
+  document.body.classList.remove('quake');
+  void document.body.offsetWidth;
+  document.body.classList.add('quake');
+});
+document.querySelectorAll('.theme-preset').forEach((b) => {
+  b.addEventListener('click', () => {
+    const p = b.dataset.preset;
+    const r = document.documentElement.style;
+    if (p === 'cyber') { r.setProperty('--neon-blue', '#ff2a85'); r.setProperty('--neon-purple', '#00f3ff'); }
+    else if (p === 'matrix') { r.setProperty('--neon-blue', '#00ff66'); r.setProperty('--neon-purple', '#00aa44'); }
+    else if (p === 'gold') { r.setProperty('--neon-blue', '#fbbf24'); r.setProperty('--neon-purple', '#f97316'); }
+    else { r.setProperty('--neon-blue', '#00f3ff'); r.setProperty('--neon-purple', '#bc13fe'); }
+  });
+});
+window.addEventListener('keydown', (e) => {
+  if (document.activeElement.tagName === 'INPUT') return;
+  if (e.key === 'a' || e.key === 'A') robot.rotation.y -= 0.15;
+  if (e.key === 'd' || e.key === 'D') robot.rotation.y += 0.15;
+  if (e.key === 'w' || e.key === 'W') robot.position.y += 0.15;
+  if (e.key === 's' || e.key === 'S') robot.position.y -= 0.15;
+  if (e.key === ' ') { isHovering = !isHovering; }
+});
+document.querySelectorAll('.rps-btn').forEach((b) => {
+  b.addEventListener('click', () => {
+    const moves = ['Rock', 'Paper', 'Scissors'];
+    const bot = moves[Math.floor(Math.random() * 3)];
+    const user = b.dataset.move;
+    const win = (user === 'Rock' && bot === 'Scissors') || (user === 'Paper' && bot === 'Rock') || (user === 'Scissors' && bot === 'Paper');
+    const res = user === bot ? `Draw! Both chose ${bot}` : win ? `You Win! ${user} beats ${bot} 🎉` : `NEXUS-9 Wins! ${bot} beats ${user}`;
+    document.getElementById('rpsResult').textContent = res;
+    speak(res);
+  });
+});
+const jokes = ['Why did the robot go on vacation? To recharge its batteries!', 'I am reading a book on anti-gravity. It is impossible to put down!'];
+const facts = ['The word Robot comes from the Czech word Robota, meaning forced labor.', 'NASA Mars rovers have been exploring Mars for over 20 years!'];
+document.getElementById('btnJoke')?.addEventListener('click', () => { const j = jokes[Math.floor(Math.random() * jokes.length)]; addMessage('NEXUS-9', j, 'bot'); speak(j); });
+document.getElementById('btnFact')?.addEventListener('click', () => { const f = facts[Math.floor(Math.random() * facts.length)]; addMessage('NEXUS-9', f, 'bot'); speak(f); });
+document.getElementById('btnClearChat')?.addEventListener('click', () => { chatBox.innerHTML = '<div class="msg bot"><strong>NEXUS-9:</strong> Chat cleared! Ready for new commands.</div>'; });
+let frames = 0, lastFps = performance.now();
+function trackFps() {
+  frames++;
+  const now = performance.now();
+  if (now - lastFps >= 1000) {
+    const el = document.getElementById('fpsCounter');
+    if (el) el.textContent = frames;
+    frames = 0; lastFps = now;
+  }
+  requestAnimationFrame(trackFps);
+}
+trackFps();
