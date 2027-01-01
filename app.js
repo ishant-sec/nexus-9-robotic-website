@@ -1,3 +1,16 @@
+// Cutie Puppy Corner Widget
+const cutiePuppy = document.getElementById('cutiePuppy');
+const puppyBubble = document.getElementById('puppyBubble');
+if (cutiePuppy && puppyBubble) {
+  cutiePuppy.addEventListener('click', () => {
+    if (navigator.vibrate) navigator.vibrate(35);
+    playHapticBuzz();
+    puppyBubble.classList.remove('hidden');
+    speak('Woof!');
+    setTimeout(() => puppyBubble.classList.add('hidden'), 1800);
+  });
+}
+
 // Hanging Pull-Cord (Wooden Taar): Drag/Swing with Mouse or Finger + Click to Toggle Theme
 const themeCord = document.getElementById('themeCord');
 const cordWire = themeCord ? themeCord.querySelector('.cord-wire') : null;
