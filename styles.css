@@ -49,13 +49,14 @@ body.light-theme .navbar {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #c68b59, #7c4d25);
-  border: 2px solid #d4a373;
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  color: #0f172a;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.95rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.35);
   transition: transform 0.2s ease;
 }
 .theme-cord.pulled .cord-wire {
