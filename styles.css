@@ -371,8 +371,8 @@ body {
   height: min(70vh, 560px);
   padding: 12px;
   border-radius: 20px;
-  background: radial-gradient(circle, rgba(0, 243, 255, 0.08), transparent 70%);
-  border: 1px solid rgba(0, 243, 255, 0.2);
+  background: #050510;
+  border: 1px solid rgba(0, 243, 255, 0.25);
   overflow: hidden;
 }
 .meteor-shower {
@@ -591,6 +591,7 @@ body {
   height: 340px;
   padding: 0;
   overflow: hidden;
+  background: #050510;
 }
 #robotCanvas2 {
   width: 100%;
