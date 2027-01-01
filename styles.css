@@ -158,6 +158,9 @@ body.crt-mode::after {
   pointer-events: none;
   z-index: 9990;
 }
+body.night-vision {
+  filter: hue-rotate(85deg) saturate(1.6) contrast(1.1);
+}
 
 body {
   background-color: #050510;

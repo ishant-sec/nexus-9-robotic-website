@@ -1049,3 +1049,18 @@ document.getElementById('btnConfetti')?.addEventListener('click', () => {
 document.getElementById('btnCRT')?.addEventListener('click', () => {
   document.body.classList.toggle('crt-mode');
 });
+document.getElementById('btnNight')?.addEventListener('click', () => {
+  document.body.classList.toggle('night-vision');
+});
+let discoTimer = null;
+document.getElementById('btnRainbow')?.addEventListener('click', () => {
+  if (discoTimer) { clearInterval(discoTimer); discoTimer = null; return; }
+  discoTimer = setInterval(() => {
+    const c = Math.floor(Math.random() * 0xffffff);
+    neonMat.color.setHex(c); neonMat.emissive.setHex(c);
+  }, 250);
+});
+document.getElementById('btnFull')?.addEventListener('click', () => {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+});
