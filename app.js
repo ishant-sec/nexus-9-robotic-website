@@ -1,3 +1,21 @@
+// Auto-update footer year + Pause off-screen 3D rendering
+const yearEl = document.getElementById('footerYear');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+let heroVisible = true;
+let companionVisible = true;
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.target.id === 'robotCanvas') heroVisible = e.isIntersecting;
+      if (e.target.id === 'robotCanvas2') companionVisible = e.isIntersecting;
+    });
+  }, { threshold: 0.05 });
+  const c1 = document.getElementById('robotCanvas');
+  const c2 = document.getElementById('robotCanvas2');
+  if (c1) obs.observe(c1);
+  if (c2) obs.observe(c2);
+}
+
 // Meteor Shower behind 3D Robot
 const meteorBox = document.getElementById('meteorShower');
 if (meteorBox) {
@@ -404,7 +422,7 @@ function animate() {
     leftArm.rotation.z = THREE.MathUtils.lerp(leftArm.rotation.z, 0, 0.1);
   }
 
-  renderer.render(scene, camera);
+  if (heroVisible) renderer.render(scene, camera);
 }
 animate();
 
@@ -583,7 +601,7 @@ if (canvas2) {
       bot2.rotation.z = THREE.MathUtils.lerp(bot2.rotation.z, 0, 0.15);
       cRightArm.rotation.z = THREE.MathUtils.lerp(cRightArm.rotation.z, 0, 0.15);
     }
-    renderer2.render(scene2, camera2);
+    if (companionVisible) renderer2.render(scene2, camera2);
   }
   animate2();
 
@@ -710,6 +728,7 @@ document.querySelectorAll('.project-card').forEach((card) => {
   });
 });
 if (pClose && pModal) pClose.addEventListener('click', () => pModal.classList.add('hidden'));
+if (pModal) pModal.addEventListener('click', (e) => { if (e.target === pModal) pModal.classList.add('hidden'); });
 
 document.getElementById('voiceWelcomeBtn').addEventListener('click', () => {
   speak('Welcome to NEXUS 9 Robotics. All systems are online and ready for your command.');
