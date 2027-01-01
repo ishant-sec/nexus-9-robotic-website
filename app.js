@@ -27,13 +27,35 @@ document.querySelectorAll('button').forEach((btn) => {
   });
 });
 
-// Loader with max fallback timeout
+// Loader with max fallback timeout + Auto Welcome Greeting
+let welcomed = false;
+function triggerWelcomeGreeting() {
+  if (welcomed) return;
+  welcomed = true;
+  const toast = document.getElementById('welcomeToast');
+  if (toast) {
+    toast.classList.remove('hidden');
+    setTimeout(() => toast.classList.add('hidden'), 5000);
+  }
+  isWaving = true;
+  spawnEmoji('👋', 4);
+  setTimeout(() => { isWaving = false; }, 2500);
+  speak('Welcome to NEXUS 9 Robotics! All systems are online.');
+}
 function hideLoader() {
   const loader = document.getElementById('loader');
   if (loader) loader.classList.add('fade-out');
+  triggerWelcomeGreeting();
 }
 window.addEventListener('load', () => setTimeout(hideLoader, 500));
 setTimeout(hideLoader, 1500);
+// Fallback: browsers block audio before first user gesture, so speak on first tap if needed
+window.addEventListener('pointerdown', () => {
+  if (window.speechSynthesis && !window.speechSynthesis.speaking && !window._voiceGreeted) {
+    window._voiceGreeted = true;
+    speak('Welcome to NEXUS 9 Robotics!');
+  }
+}, { once: true });
 
 // Mouse-following 2D Robot Eyes
 document.addEventListener('mousemove', (e) => {

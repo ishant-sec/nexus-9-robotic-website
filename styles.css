@@ -60,6 +60,30 @@ body {
   font-size: 0.85rem;
   color: var(--neon-blue);
 }
+.welcome-toast {
+  position: fixed;
+  top: 84px;
+  right: 20px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(5, 5, 16, 0.95);
+  border: 1px solid var(--neon-blue);
+  box-shadow: 0 0 24px rgba(0, 243, 255, 0.35);
+  color: var(--text);
+  max-width: 320px;
+  animation: slideInToast 0.4s ease;
+}
+.welcome-toast.hidden { display: none; }
+.welcome-toast span { font-size: 1.6rem; }
+.welcome-toast p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+@keyframes slideInToast {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
