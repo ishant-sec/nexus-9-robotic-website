@@ -9,7 +9,7 @@
   <meta property="og:description" content="Interactive 3D robot website built with HTML, CSS, JavaScript and Three.js — AI chat, voice commands, robot controls and emotes." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ishant-sec.github.io/nexus-9-robotic-website/" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
@@ -150,6 +150,10 @@
           <label for="pitchSlider">Voice Pitch: <span id="pitchVal">1.0x</span></label>
           <input type="range" id="pitchSlider" min="0.5" max="1.8" step="0.1" value="1.0" />
         </div>
+        <div class="slider-group" style="margin-top: 12px;">
+          <label for="voiceSelect">Voice Style:</label>
+          <select id="voiceSelect" class="voice-select"></select>
+        </div>
       </div>
       <div class="glass-card telemetry">
         <h3>Live Telemetry <span class="badge-sim">SIMULATED</span></h3>
@@ -252,6 +256,6 @@
     <p>© 2026 NEXUS-9 Robotics // Built with HTML, CSS, JS &amp; Three.js</p>
   </footer>
 
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>

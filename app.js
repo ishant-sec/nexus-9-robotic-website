@@ -578,26 +578,32 @@ if (pitchSlider) {
   });
 }
 
-// Smooth Voice Synthesis
-function getSmoothVoice() {
-  const voices = window.speechSynthesis.getVoices();
-  return (
-    voices.find((v) => /Natural|Neural|Google US English|Aria|Jenny|Samantha/i.test(v.name)) ||
-    voices.find((v) => v.lang.startsWith('en')) ||
-    null
-  );
+// Smooth Voice Synthesis + Voice Selector
+const voiceSelect = document.getElementById('voiceSelect');
+let availableVoices = [];
+function populateVoices() {
+  if (!('speechSynthesis' in window)) return;
+  availableVoices = window.speechSynthesis.getVoices().filter((v) => v.lang.startsWith('en'));
+  if (!voiceSelect || !availableVoices.length) return;
+  const prev = voiceSelect.value;
+  voiceSelect.innerHTML = availableVoices
+    .map((v, i) => `<option value="${i}">${v.name} (${v.lang})</option>`)
+    .join('');
+  const bestIdx = availableVoices.findIndex((v) => /Natural|Neural|Google|Aria|Zira|Samantha/i.test(v.name));
+  voiceSelect.value = prev || (bestIdx >= 0 ? String(bestIdx) : '0');
 }
 if ('speechSynthesis' in window) {
-  window.speechSynthesis.onvoiceschanged = getSmoothVoice;
+  populateVoices();
+  window.speechSynthesis.onvoiceschanged = populateVoices;
 }
 
 function speak(text) {
   if (!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
-  const smooth = getSmoothVoice();
-  if (smooth) utter.voice = smooth;
-  utter.rate = 0.96;
+  const idx = voiceSelect ? parseInt(voiceSelect.value, 10) : -1;
+  if (!isNaN(idx) && availableVoices[idx]) utter.voice = availableVoices[idx];
+  utter.rate = 0.94;
   utter.pitch = voicePitch;
   window.speechSynthesis.speak(utter);
 }
