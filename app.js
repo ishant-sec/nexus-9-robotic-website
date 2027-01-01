@@ -1139,13 +1139,15 @@ if (solarCanvas) {
     new THREE.SphereGeometry(0.85, 32, 32),
     new THREE.MeshBasicMaterial({ color: 0xffb703 })
   );
-  const glowTex = makeTex((ctx, w, h) => {
-    const g = ctx.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
-    g.addColorStop(0, 'rgba(255, 220, 120, 0.85)');
-    g.addColorStop(0.45, 'rgba(251, 133, 0, 0.3)');
-    g.addColorStop(1, 'rgba(251, 133, 0, 0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  });
+  const glowCanvas = document.createElement('canvas');
+  glowCanvas.width = 128; glowCanvas.height = 128;
+  const gCtx = glowCanvas.getContext('2d');
+  const g = gCtx.createRadialGradient(64, 64, 4, 64, 64, 60);
+  g.addColorStop(0, 'rgba(255, 220, 120, 0.85)');
+  g.addColorStop(0.45, 'rgba(251, 133, 0, 0.28)');
+  g.addColorStop(0.92, 'rgba(251, 133, 0, 0)');
+  gCtx.fillStyle = g; gCtx.fillRect(0, 0, 128, 128);
+  const glowTex = new THREE.CanvasTexture(glowCanvas);
   const corona = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending }));
   corona.scale.set(3.2, 3.2, 1);
   solarSystem.add(sun, corona);
