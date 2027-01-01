@@ -713,6 +713,6 @@ body {
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding: 20px 5%; gap: 18px; min-height: auto; }
   .hero-3d { order: -1; height: min(48vh, 340px); }
-  #solar .companion-3d { height: min(50vh, 300px) !important; }
+  #solar .companion-3d { height: min(52vh, 400px) !important; }
   .nav-links { display: none; }
 }

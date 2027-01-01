@@ -1080,9 +1080,9 @@ if (solarCanvas) {
     const w = parent.clientWidth || 600;
     const h = parent.clientHeight || 420;
     sCam.aspect = w / h;
-    const isMob = w < 600;
-    if (typeof solarSystem !== 'undefined') solarSystem.scale.setScalar(isMob ? 0.65 : 1.0);
-    sCam.position.set(0, isMob ? 7.2 : 3.6, isMob ? 10.8 : 8.2);
+    const isMob = w < 768;
+    if (typeof solarSystem !== 'undefined') solarSystem.scale.setScalar(isMob ? 0.56 : 0.88);
+    sCam.position.set(0, isMob ? 7.8 : 4.2, isMob ? 11.8 : 9.6);
     sCam.lookAt(0, 0, 0);
     sCam.updateProjectionMatrix();
     sRen.setSize(w, h, false);
@@ -1163,50 +1163,74 @@ if (solarCanvas) {
     solarSystem.add(ring);
   }
 
-  addOrbitLine(2.8);
-  const earthOrbit = new THREE.Group();
-  const earth = new THREE.Mesh(
-    new THREE.SphereGeometry(0.45, 32, 32),
-    new THREE.MeshStandardMaterial({ map: earthTex, roughness: 0.65, metalness: 0.05 })
-  );
-  earth.position.set(2.8, 0, 0);
-  const earthAtmo = new THREE.Mesh(
-    new THREE.SphereGeometry(0.49, 24, 24),
-    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.18 })
-  );
-  earthAtmo.position.copy(earth.position);
-  const moon = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 16), new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.9 }));
-  moon.position.set(3.55, 0.08, 0);
-  earthOrbit.add(earth, earthAtmo, moon);
-  solarSystem.add(earthOrbit);
+  function makeLabel(text) {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 32;
+    const ctx = c.getContext('2d');
+    ctx.font = 'bold 16px Segoe UI, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillText(text, 64, 22);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true }));
+    sp.scale.set(1.1, 0.28, 1);
+    return sp;
+  }
 
-  addOrbitLine(4.2);
-  const marsOrbit = new THREE.Group();
-  const mars = new THREE.Mesh(
-    new THREE.SphereGeometry(0.32, 28, 28),
-    new THREE.MeshStandardMaterial({ map: marsTex, roughness: 0.85 })
-  );
-  mars.position.set(4.2, 0, 0);
-  marsOrbit.add(mars);
-  solarSystem.add(marsOrbit);
+  const jupiterTex = makeTex((ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, '#c27d48'); g.addColorStop(0.25, '#f1dca7');
+    g.addColorStop(0.5, '#d97742'); g.addColorStop(0.75, '#f1dca7'); g.addColorStop(1, '#b56538');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#b91c1c';
+    ctx.beginPath(); ctx.ellipse(w * 0.6, h * 0.62, 16, 9, 0, 0, Math.PI * 2); ctx.fill();
+  });
 
-  addOrbitLine(5.9);
-  const saturnOrbit = new THREE.Group();
-  const saturnGroup = new THREE.Group();
-  saturnGroup.position.set(5.9, 0, 0);
-  saturnGroup.rotation.z = 0.42;
-  const saturn = new THREE.Mesh(
-    new THREE.SphereGeometry(0.52, 28, 28),
-    new THREE.MeshStandardMaterial({ map: saturnTex, roughness: 0.85, metalness: 0.0 })
-  );
-  const ring = new THREE.Mesh(
-    new THREE.RingGeometry(0.66, 0.96, 64),
-    new THREE.MeshStandardMaterial({ color: 0xd4a373, transparent: true, opacity: 0.42, side: THREE.DoubleSide, roughness: 0.85 })
-  );
-  ring.rotation.x = Math.PI / 2;
-  saturnGroup.add(saturn, ring);
-  saturnOrbit.add(saturnGroup);
-  solarSystem.add(saturnOrbit);
+  const planetSpecs = [
+    { name: 'Mercury', r: 1.35, size: 0.14, speed: 0.032, color: 0x9ca3af },
+    { name: 'Venus', r: 1.85, size: 0.23, speed: 0.024, color: 0xf59e0b },
+    { name: 'Earth', r: 2.45, size: 0.26, speed: 0.018, tex: earthTex, atmo: true, moon: true },
+    { name: 'Mars', r: 3.05, size: 0.19, speed: 0.014, tex: marsTex },
+    { name: 'Jupiter', r: 3.85, size: 0.48, speed: 0.009, tex: jupiterTex },
+    { name: 'Saturn', r: 4.75, size: 0.39, speed: 0.0065, tex: saturnTex, rings: true },
+    { name: 'Uranus', r: 5.5, size: 0.28, speed: 0.0045, color: 0x67e8f9 },
+    { name: 'Neptune', r: 6.15, size: 0.27, speed: 0.0032, color: 0x2563eb }
+  ];
+
+  const planetOrbits = planetSpecs.map((p, idx) => {
+    addOrbitLine(p.r);
+    const orbit = new THREE.Group();
+    orbit.rotation.y = idx * 0.85;
+    const holder = new THREE.Group();
+    holder.position.set(p.r, 0, 0);
+    if (p.rings) holder.rotation.z = 0.42;
+    const mat = p.tex
+      ? new THREE.MeshStandardMaterial({ map: p.tex, roughness: 0.88, metalness: 0.0 })
+      : new THREE.MeshStandardMaterial({ color: p.color, roughness: 0.82, metalness: 0.05 });
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(p.size, 28, 28), mat);
+    holder.add(mesh);
+    if (p.atmo) {
+      holder.add(new THREE.Mesh(new THREE.SphereGeometry(p.size * 1.1, 20, 20), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.18 })));
+    }
+    if (p.moon) {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.9 }));
+      m.position.set(0.45, 0.06, 0);
+      holder.add(m);
+    }
+    if (p.rings) {
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(p.size * 1.35, p.size * 2.1, 48),
+        new THREE.MeshStandardMaterial({ color: 0xc8a165, transparent: true, opacity: 0.45, side: THREE.DoubleSide, roughness: 0.88 })
+      );
+      ring.rotation.x = Math.PI / 2;
+      holder.add(ring);
+    }
+    const lbl = makeLabel(p.name);
+    lbl.position.set(0, -p.size - 0.25, 0);
+    holder.add(lbl);
+    orbit.add(holder);
+    solarSystem.add(orbit);
+    return { orbit, mesh, speed: p.speed };
+  });
 
   // Interactive Drag & Clamped Zoom on Solar System
   let sDrag = false, sPrev = { x: 0, y: 0 };
@@ -1257,14 +1281,10 @@ if (solarCanvas) {
     requestAnimationFrame(animateSolar);
     if (!solarVisible) return;
     sun.rotation.y += 0.005;
-    earthOrbit.rotation.y += 0.012;
-    earth.rotation.y += 0.03;
-    marsOrbit.rotation.y += 0.008;
-    saturnOrbit.rotation.y += 0.005;
-    rockBelt.rotation.y += 0.006;
-    sMeteor.position.x -= 0.14;
-    sMeteor.position.y -= 0.06;
-    if (sMeteor.position.x < -9) sMeteor.position.set(9, 3 + Math.random() * 2, (Math.random() - 0.5) * 4);
+    planetOrbits.forEach((p) => {
+      p.orbit.rotation.y += p.speed;
+      p.mesh.rotation.y += 0.02;
+    });
     sRen.render(sScene, sCam);
   }
   animateSolar();
