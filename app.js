@@ -6,6 +6,9 @@ if (themeCord && curtain) {
     if (navigator.vibrate) navigator.vibrate([40, 20, 40]);
     playHapticBuzz();
     themeCord.classList.add('pulled');
+    themeCord.classList.remove('swing');
+    void themeCord.offsetWidth;
+    themeCord.classList.add('swing');
     curtain.classList.add('active');
     setTimeout(() => {
       document.body.classList.toggle('light-theme');
