@@ -170,7 +170,7 @@ function triggerWelcomeGreeting() {
   isWaving = true;
   spawnEmoji('👋', 4);
   setTimeout(() => { isWaving = false; }, 2500);
-  speak('Welcome to NEXUS 9 Robotics! All systems are online.');
+  speak('नमस्ते! NEXUS 9 रोबोटिक्स में आपका स्वागत है।');
 }
 function hideLoader() {
   const loader = document.getElementById('loader');
@@ -183,7 +183,7 @@ setTimeout(hideLoader, 1500);
 window.addEventListener('pointerdown', () => {
   if (window.speechSynthesis && !window.speechSynthesis.speaking && !window._voiceGreeted) {
     window._voiceGreeted = true;
-    speak('Welcome to NEXUS 9 Robotics!');
+    speak('नमस्ते! NEXUS 9 रोबोटिक्स में आपका स्वागत है।');
   }
 }, { once: true });
 
