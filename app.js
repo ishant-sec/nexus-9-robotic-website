@@ -16,18 +16,42 @@ if ('IntersectionObserver' in window) {
   if (c2) obs.observe(c2);
 }
 
-// Meteor Shower behind 3D Robot
+// Meteor Shower + Catch the Meteor Mini-Game
 const meteorBox = document.getElementById('meteorShower');
+const meteorScoreEl = document.getElementById('meteorScore');
+let meteorScore = 0;
 if (meteorBox) {
   setInterval(() => {
     const m = document.createElement('div');
     m.className = 'meteor';
+    m.style.pointerEvents = 'auto';
+    m.style.cursor = 'pointer';
     m.style.left = `${20 + Math.random() * 90}%`;
     m.style.top = `${-10 + Math.random() * 30}%`;
+    m.addEventListener('click', () => {
+      meteorScore += 1;
+      if (meteorScoreEl) meteorScoreEl.textContent = `🌠 Meteors: ${meteorScore}`;
+      playSciFiChime(740);
+      m.remove();
+    });
     meteorBox.appendChild(m);
     setTimeout(() => m.remove(), 1100);
   }, 380);
 }
+
+// Mouse Spark Trail
+let lastSpark = 0;
+window.addEventListener('mousemove', (e) => {
+  const now = Date.now();
+  if (now - lastSpark < 45) return;
+  lastSpark = now;
+  const s = document.createElement('div');
+  s.className = 'spark-dot';
+  s.style.left = `${e.clientX}px`;
+  s.style.top = `${e.clientY}px`;
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 550);
+});
 
 // Roaming Mini Drone (All Sides + Center)
 const miniDrone = document.getElementById('miniDrone');
@@ -297,6 +321,14 @@ baseRing.rotation.x = Math.PI / 2;
 baseRing.position.set(0, -1.46, 0);
 robot.add(basePlatform, baseRing);
 
+// Hologram Energy Shield
+const holoShield = new THREE.Mesh(
+  new THREE.IcosahedronGeometry(2.15, 1),
+  new THREE.MeshBasicMaterial({ color: 0x00f3ff, wireframe: true, transparent: true, opacity: 0.28 })
+);
+holoShield.visible = false;
+robot.add(holoShield);
+
 // Controls State
 let autoRotate = true;
 let rotateSpeed = 1.0;
@@ -420,6 +452,11 @@ function animate() {
     headGroup.rotation.z = THREE.MathUtils.lerp(headGroup.rotation.z, 0, 0.1);
     headGroup.rotation.x = THREE.MathUtils.lerp(headGroup.rotation.x, 0, 0.1);
     leftArm.rotation.z = THREE.MathUtils.lerp(leftArm.rotation.z, 0, 0.1);
+  }
+
+  if (holoShield.visible) {
+    holoShield.rotation.y += 0.02;
+    holoShield.rotation.x += 0.01;
   }
 
   if (heroVisible) renderer.render(scene, camera);
@@ -729,6 +766,62 @@ document.querySelectorAll('.project-card').forEach((card) => {
 });
 if (pClose && pModal) pClose.addEventListener('click', () => pModal.classList.add('hidden'));
 if (pModal) pModal.addEventListener('click', (e) => { if (e.target === pModal) pModal.classList.add('hidden'); });
+
+// Holo Shield, Space Synth & Moods
+const btnShield = document.getElementById('btnShield');
+if (btnShield) {
+  btnShield.addEventListener('click', () => {
+    holoShield.visible = !holoShield.visible;
+    playSciFiChime(holoShield.visible ? 620 : 320);
+    statusEl.textContent = holoShield.visible ? 'HOLO SHIELD ACTIVE 🛡️' : 'ONLINE // READY';
+  });
+}
+
+let synthOsc = null;
+const btnMusic = document.getElementById('btnMusic');
+if (btnMusic) {
+  btnMusic.addEventListener('click', () => {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (synthOsc) {
+      synthOsc.stop();
+      synthOsc = null;
+      btnMusic.textContent = '🎧 Space Synth';
+    } else {
+      synthOsc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      synthOsc.type = 'sine';
+      synthOsc.frequency.setValueAtTime(110, audioCtx.currentTime);
+      g.gain.setValueAtTime(0.03, audioCtx.currentTime);
+      synthOsc.connect(g);
+      g.connect(audioCtx.destination);
+      synthOsc.start();
+      btnMusic.textContent = '🔇 Mute Synth';
+    }
+  });
+}
+
+document.querySelectorAll('.mood-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const m = btn.dataset.mood;
+    if (m === 'angry') {
+      neonMat.color.setHex(0xff2a55);
+      neonMat.emissive.setHex(0xff2a55);
+      spawnEmoji('😡', 4);
+      statusEl.textContent = 'MOOD: ANGRY 😡';
+    } else if (m === 'cool') {
+      neonMat.color.setHex(0x00ff88);
+      neonMat.emissive.setHex(0x00ff88);
+      spawnEmoji('😎', 4);
+      statusEl.textContent = 'MOOD: COOL 😎';
+    } else {
+      neonMat.color.setHex(0x00f3ff);
+      neonMat.emissive.setHex(0x00f3ff);
+      spawnEmoji('😊', 4);
+      statusEl.textContent = 'MOOD: HAPPY 😊';
+    }
+  });
+});
 
 document.getElementById('voiceWelcomeBtn').addEventListener('click', () => {
   speak('Welcome to NEXUS 9 Robotics. All systems are online and ready for your command.');
