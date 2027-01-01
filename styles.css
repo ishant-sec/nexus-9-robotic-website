@@ -117,14 +117,7 @@ body.light-theme .navbar {
 
 /* Roaming Mini Drone */
 .mini-drone {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 220;
-  font-size: 2rem;
-  pointer-events: none;
-  filter: drop-shadow(0 0 12px rgba(0, 243, 255, 0.75));
-  will-change: transform;
+  display: none;
 }
 
 * {
@@ -494,7 +487,7 @@ body {
 
 /* Sections */
 .section {
-  padding: 60px 6%;
+  padding: 38px 6%;
   scroll-margin-top: 90px;
 }
 .section-title {

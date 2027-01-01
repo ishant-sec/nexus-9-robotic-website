@@ -342,7 +342,7 @@ leftLaser.visible = rightLaser.visible = false;
 headGroup.add(leftLaser, rightLaser);
 
 // Controls State
-let autoRotate = true;
+let autoRotate = false;
 let rotateSpeed = 1.0;
 let isWaving = false;
 let isHovering = false;
@@ -428,6 +428,8 @@ function animate() {
 
   if (autoRotate && !isDragging && !isSleeping) {
     robot.rotation.y += 0.01 * rotateSpeed;
+  } else if (!isDragging && !isSleeping && activeEmote !== 'surge') {
+    robot.rotation.y = THREE.MathUtils.lerp(robot.rotation.y, Math.sin(clock * 0.4) * 0.22, 0.05);
   }
   if (isWaving) {
     rightArm.rotation.z = Math.sin(clock * 4) * 0.8 + 1.2;
