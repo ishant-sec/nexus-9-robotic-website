@@ -8,6 +8,37 @@
   --muted: #cbd5e1;
 }
 
+body.light-theme {
+  --bg: #f4f7fb;
+  --card: rgba(255, 255, 255, 0.92);
+  --neon-blue: #0077ff;
+  --neon-purple: #7c3aed;
+  --neon-green: #059669;
+  --text: #0f172a;
+  --muted: #475569;
+  background-color: #f4f7fb;
+  background-image: radial-gradient(circle at 85% 15%, rgba(124, 58, 237, 0.08), transparent 40%),
+                    radial-gradient(circle at 15% 85%, rgba(0, 119, 255, 0.08), transparent 40%);
+}
+body.light-theme .navbar {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom-color: rgba(0, 119, 255, 0.18);
+}
+
+.theme-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: linear-gradient(135deg, #00f3ff, #bc13fe);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.35s cubic-bezier(0.77, 0, 0.175, 1);
+  pointer-events: none;
+}
+.theme-curtain.active {
+  transform: scaleY(1);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;

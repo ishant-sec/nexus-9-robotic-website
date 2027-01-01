@@ -1,3 +1,18 @@
+// White Theme Curtain Toggle
+const themeBtn = document.getElementById('themeToggleBtn');
+const curtain = document.getElementById('themeCurtain');
+if (themeBtn && curtain) {
+  themeBtn.addEventListener('click', () => {
+    curtain.classList.add('active');
+    setTimeout(() => {
+      document.body.classList.toggle('light-theme');
+      const isLight = document.body.classList.contains('light-theme');
+      themeBtn.textContent = isLight ? '🌙 Dark Theme' : '☀️ White Theme';
+    }, 220);
+    setTimeout(() => curtain.classList.remove('active'), 480);
+  });
+}
+
 // Tactile Vibration + Haptic Buzz Sound on Every Button
 let audioCtx = null;
 function playHapticBuzz() {
