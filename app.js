@@ -1064,3 +1064,69 @@ document.getElementById('btnFull')?.addEventListener('click', () => {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
   else document.exitFullscreen?.();
 });
+
+// 3D Earth & Solar System (Last Section)
+const solarCanvas = document.getElementById('solarCanvas');
+if (solarCanvas) {
+  const sScene = new THREE.Scene();
+  const sCam = new THREE.PerspectiveCamera(45, solarCanvas.clientWidth / solarCanvas.clientHeight, 0.1, 100);
+  sCam.position.set(0, 4.5, 9.5);
+  sCam.lookAt(0, 0, 0);
+
+  const sRen = new THREE.WebGLRenderer({ canvas: solarCanvas, alpha: true, antialias: true });
+  sRen.setSize(solarCanvas.clientWidth, solarCanvas.clientHeight);
+  sRen.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  sScene.add(new THREE.AmbientLight(0xffffff, 0.35));
+  const sunLight = new THREE.PointLight(0xffdd88, 3, 40);
+  sScene.add(sunLight);
+
+  const sun = new THREE.Mesh(
+    new THREE.SphereGeometry(1.1, 32, 32),
+    new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
+  );
+  sScene.add(sun);
+
+  const earthOrbit = new THREE.Group();
+  const earth = new THREE.Mesh(
+    new THREE.SphereGeometry(0.45, 28, 28),
+    new THREE.MeshStandardMaterial({ color: 0x2563eb, emissive: 0x064e3b, emissiveIntensity: 0.35, roughness: 0.4 })
+  );
+  earth.position.set(3.0, 0, 0);
+  const moon = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 16), new THREE.MeshStandardMaterial({ color: 0xcbd5e1 }));
+  moon.position.set(3.75, 0.1, 0);
+  earthOrbit.add(earth, moon);
+  sScene.add(earthOrbit);
+
+  const marsOrbit = new THREE.Group();
+  const mars = new THREE.Mesh(new THREE.SphereGeometry(0.32, 24, 24), new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.6 }));
+  mars.position.set(4.5, 0, 0);
+  marsOrbit.add(mars);
+  sScene.add(marsOrbit);
+
+  const saturnOrbit = new THREE.Group();
+  const saturn = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 24), new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.5 }));
+  saturn.position.set(6.2, 0, 0);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.75, 1.05, 32), new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide }));
+  ring.rotation.x = Math.PI / 2.3;
+  ring.position.copy(saturn.position);
+  saturnOrbit.add(saturn, ring);
+  sScene.add(saturnOrbit);
+
+  let solarVisible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es) => { solarVisible = es[0].isIntersecting; }, { threshold: 0.05 }).observe(solarCanvas);
+  }
+
+  function animateSolar() {
+    requestAnimationFrame(animateSolar);
+    if (!solarVisible) return;
+    sun.rotation.y += 0.005;
+    earthOrbit.rotation.y += 0.012;
+    earth.rotation.y += 0.03;
+    marsOrbit.rotation.y += 0.008;
+    saturnOrbit.rotation.y += 0.005;
+    sRen.render(sScene, sCam);
+  }
+  animateSolar();
+}
