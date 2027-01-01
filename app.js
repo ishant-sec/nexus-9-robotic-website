@@ -167,7 +167,7 @@ camera.position.set(0, 0.8, window.innerWidth < 768 ? 8.2 : 6.0);
 
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(window.devicePixelRatio || 2);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
 
@@ -183,6 +183,9 @@ scene.add(stars);
 // Lights (Realistic Studio + Space Rim)
 const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 0.9);
 scene.add(hemiLight);
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+keyLight.position.set(5, 8, 6);
+scene.add(keyLight);
 const ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
 scene.add(ambientLight);
 const blueLight = new THREE.PointLight(0x00f3ff, 2.2, 20);
@@ -196,7 +199,7 @@ scene.add(purpleLight);
 const robot = new THREE.Group();
 scene.add(robot);
 
-const bodyMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.35, roughness: 0.12 });
+const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0xf8fafc, metalness: 0.25, roughness: 0.1, clearcoat: 1.0, clearcoatRoughness: 0.08, reflectivity: 1.0 });
 const darkMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.4, roughness: 0.3 });
 const neonMat = new THREE.MeshStandardMaterial({ color: 0x00f3ff, emissive: 0x00f3ff, emissiveIntensity: 1.8 });
 const purpleMat = new THREE.MeshStandardMaterial({ color: 0xbc13fe, emissive: 0xbc13fe, emissiveIntensity: 1.2 });
