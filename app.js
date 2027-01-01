@@ -1078,7 +1078,9 @@ if (solarCanvas) {
     const w = parent.clientWidth || 600;
     const h = parent.clientHeight || 420;
     sCam.aspect = w / h;
-    sCam.position.set(0, 3.6, w < 600 ? 11.0 : 8.2);
+    const isMob = w < 600;
+    if (typeof solarSystem !== 'undefined') solarSystem.scale.setScalar(isMob ? 0.68 : 1.0);
+    sCam.position.set(0, isMob ? 4.8 : 3.6, isMob ? 12.2 : 8.2);
     sCam.lookAt(0, 0, 0);
     sCam.updateProjectionMatrix();
     sRen.setSize(w, h, false);
@@ -1089,8 +1091,9 @@ if (solarCanvas) {
   }
   window.addEventListener('resize', resizeSolar);
 
-  sScene.add(new THREE.AmbientLight(0xffffff, 0.08));
-  const sunLight = new THREE.PointLight(0xfff5d6, 4.5, 50);
+  sScene.add(new THREE.AmbientLight(0xffffff, 0.25));
+  sScene.add(new THREE.HemisphereLight(0x94a3b8, 0x1e293b, 0.45));
+  const sunLight = new THREE.PointLight(0xfff5d6, 4.2, 50);
   sScene.add(sunLight);
 
   function makeTex(fn) {
@@ -1134,13 +1137,18 @@ if (solarCanvas) {
   sScene.add(solarSystem);
 
   const sun = new THREE.Mesh(
-    new THREE.SphereGeometry(1.05, 32, 32),
+    new THREE.SphereGeometry(0.85, 32, 32),
     new THREE.MeshBasicMaterial({ color: 0xffb703 })
   );
-  const corona = new THREE.Mesh(
-    new THREE.SphereGeometry(1.28, 32, 32),
-    new THREE.MeshBasicMaterial({ color: 0xfb8500, transparent: true, opacity: 0.22 })
-  );
+  const glowTex = makeTex((ctx, w, h) => {
+    const g = ctx.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2);
+    g.addColorStop(0, 'rgba(255, 220, 120, 0.85)');
+    g.addColorStop(0.45, 'rgba(251, 133, 0, 0.3)');
+    g.addColorStop(1, 'rgba(251, 133, 0, 0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  });
+  const corona = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending }));
+  corona.scale.set(3.2, 3.2, 1);
   solarSystem.add(sun, corona);
 
   function addOrbitLine(radius) {
@@ -1189,8 +1197,8 @@ if (solarCanvas) {
     new THREE.MeshStandardMaterial({ map: saturnTex, roughness: 0.7 })
   );
   const ring = new THREE.Mesh(
-    new THREE.RingGeometry(0.7, 1.05, 48),
-    new THREE.MeshStandardMaterial({ color: 0xe9c46a, transparent: true, opacity: 0.55, side: THREE.DoubleSide, roughness: 0.8 })
+    new THREE.RingGeometry(0.66, 0.96, 64),
+    new THREE.MeshStandardMaterial({ color: 0xd4a373, transparent: true, opacity: 0.42, side: THREE.DoubleSide, roughness: 0.85 })
   );
   ring.rotation.x = Math.PI / 2;
   saturnGroup.add(saturn, ring);
