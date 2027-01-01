@@ -1,3 +1,16 @@
+// Meteor Shower behind 3D Robot
+const meteorBox = document.getElementById('meteorShower');
+if (meteorBox) {
+  setInterval(() => {
+    const m = document.createElement('div');
+    m.className = 'meteor';
+    m.style.left = `${20 + Math.random() * 90}%`;
+    m.style.top = `${-10 + Math.random() * 30}%`;
+    meteorBox.appendChild(m);
+    setTimeout(() => m.remove(), 1100);
+  }, 380);
+}
+
 // Roaming Mini Drone (All Sides + Center)
 const miniDrone = document.getElementById('miniDrone');
 if (miniDrone) {
