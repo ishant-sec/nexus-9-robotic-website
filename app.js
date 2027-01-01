@@ -1069,7 +1069,9 @@ document.getElementById('btnFull')?.addEventListener('click', () => {
 const solarCanvas = document.getElementById('solarCanvas');
 if (solarCanvas) {
   const sScene = new THREE.Scene();
-  const sCam = new THREE.PerspectiveCamera(45, solarCanvas.clientWidth / solarCanvas.clientHeight, 0.1, 100);
+  const sCam = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  const sRen = new THREE.WebGLRenderer({ canvas: solarCanvas, alpha: true, antialias: true });
+  sRen.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   function resizeSolar() {
     const parent = solarCanvas.parentElement;
     if (!parent) return;
@@ -1086,10 +1088,6 @@ if (solarCanvas) {
     new ResizeObserver(resizeSolar).observe(solarCanvas.parentElement);
   }
   window.addEventListener('resize', resizeSolar);
-
-  const sRen = new THREE.WebGLRenderer({ canvas: solarCanvas, alpha: true, antialias: true });
-  sRen.setSize(solarCanvas.clientWidth, solarCanvas.clientHeight);
-  sRen.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
   sScene.add(new THREE.AmbientLight(0xffffff, 0.35));
   const sunLight = new THREE.PointLight(0xffdd88, 3, 40);
