@@ -1,22 +1,15 @@
-// Hanging Pull-Cord (Taar) Theme Toggle with Curtain
+// Hanging Pull-Cord (Wooden Taar) Direct Theme Toggle
 const themeCord = document.getElementById('themeCord');
-const curtain = document.getElementById('themeCurtain');
-if (themeCord && curtain) {
+if (themeCord) {
   themeCord.addEventListener('click', () => {
     if (navigator.vibrate) navigator.vibrate([40, 20, 40]);
     playHapticBuzz();
+    document.body.classList.toggle('light-theme');
     themeCord.classList.add('pulled');
     themeCord.classList.remove('swing');
     void themeCord.offsetWidth;
     themeCord.classList.add('swing');
-    curtain.classList.add('active');
-    setTimeout(() => {
-      document.body.classList.toggle('light-theme');
-    }, 220);
-    setTimeout(() => {
-      themeCord.classList.remove('pulled');
-      curtain.classList.remove('active');
-    }, 480);
+    setTimeout(() => themeCord.classList.remove('pulled'), 300);
   });
 }
 
