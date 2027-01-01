@@ -578,12 +578,26 @@ if (pitchSlider) {
   });
 }
 
-// Voice Synthesis
+// Smooth Voice Synthesis
+function getSmoothVoice() {
+  const voices = window.speechSynthesis.getVoices();
+  return (
+    voices.find((v) => /Natural|Neural|Google US English|Aria|Jenny|Samantha/i.test(v.name)) ||
+    voices.find((v) => v.lang.startsWith('en')) ||
+    null
+  );
+}
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = getSmoothVoice;
+}
+
 function speak(text) {
   if (!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
-  utter.rate = 1.05;
+  const smooth = getSmoothVoice();
+  if (smooth) utter.voice = smooth;
+  utter.rate = 0.96;
   utter.pitch = voicePitch;
   window.speechSynthesis.speak(utter);
 }
