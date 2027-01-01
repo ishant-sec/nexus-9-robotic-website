@@ -1,3 +1,20 @@
+// Roaming Mini Drone (All Sides + Center)
+const miniDrone = document.getElementById('miniDrone');
+if (miniDrone) {
+  let droneT = 0;
+  function moveDrone() {
+    droneT += 0.012;
+    const w = window.innerWidth - 60;
+    const h = window.innerHeight - 60;
+    const x = w * 0.5 + Math.sin(droneT) * (w * 0.42);
+    const y = h * 0.5 + Math.sin(droneT * 1.7) * (h * 0.38);
+    const tilt = Math.cos(droneT) * 15;
+    miniDrone.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${tilt}deg)`;
+    requestAnimationFrame(moveDrone);
+  }
+  moveDrone();
+}
+
 // Cutie Puppy Corner Widget
 const cutiePuppy = document.getElementById('cutiePuppy');
 const puppyBubble = document.getElementById('puppyBubble');
