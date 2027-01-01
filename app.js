@@ -1,5 +1,10 @@
-// Hanging Pull-Cord (Wooden Taar) Swing on Touch/Hover & Direct Theme Toggle on Click
+// Hanging Pull-Cord (Wooden Taar): Drag/Swing with Mouse or Finger + Click to Toggle Theme
 const themeCord = document.getElementById('themeCord');
+const cordWire = themeCord ? themeCord.querySelector('.cord-wire') : null;
+let cordDragging = false;
+let cordStart = { x: 0, y: 0 };
+let cordMoved = false;
+
 function swingCord() {
   if (!themeCord) return;
   themeCord.classList.remove('swing');
@@ -7,15 +12,34 @@ function swingCord() {
   themeCord.classList.add('swing');
 }
 if (themeCord) {
-  themeCord.addEventListener('pointerenter', swingCord);
-  themeCord.addEventListener('touchstart', swingCord, { passive: true });
-  themeCord.addEventListener('click', () => {
-    if (navigator.vibrate) navigator.vibrate([40, 20, 40]);
-    playHapticBuzz();
-    document.body.classList.toggle('light-theme');
-    themeCord.classList.add('pulled');
+  themeCord.addEventListener('pointerenter', () => { if (!cordDragging) swingCord(); });
+  themeCord.addEventListener('pointerdown', (e) => {
+    cordDragging = true;
+    cordMoved = false;
+    cordStart = { x: e.clientX, y: e.clientY };
+    themeCord.setPointerCapture(e.pointerId);
+  });
+  themeCord.addEventListener('pointermove', (e) => {
+    if (!cordDragging) return;
+    const dx = e.clientX - cordStart.x;
+    const dy = Math.max(0, e.clientY - cordStart.y);
+    if (Math.abs(dx) > 4 || dy > 4) cordMoved = true;
+    const angle = Math.max(-28, Math.min(28, -dx * 0.35));
+    themeCord.style.transform = `rotate(${angle}deg)`;
+    if (cordWire) cordWire.style.height = `${105 + Math.min(50, dy * 0.6)}px`;
+  });
+  themeCord.addEventListener('pointerup', (e) => {
+    if (!cordDragging) return;
+    const dy = e.clientY - cordStart.y;
+    cordDragging = false;
+    themeCord.style.transform = '';
+    if (cordWire) cordWire.style.height = '';
     swingCord();
-    setTimeout(() => themeCord.classList.remove('pulled'), 300);
+    if (!cordMoved || dy > 25) {
+      if (navigator.vibrate) navigator.vibrate([40, 20, 40]);
+      playHapticBuzz();
+      document.body.classList.toggle('light-theme');
+    }
   });
 }
 
