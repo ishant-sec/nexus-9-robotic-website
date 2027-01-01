@@ -675,13 +675,13 @@ const voiceSelect = document.getElementById('voiceSelect');
 let availableVoices = [];
 function populateVoices() {
   if (!('speechSynthesis' in window)) return;
-  availableVoices = window.speechSynthesis.getVoices().filter((v) => v.lang.startsWith('en'));
+  availableVoices = window.speechSynthesis.getVoices().filter((v) => v.lang.startsWith('hi') || v.lang.startsWith('en'));
   if (!voiceSelect || !availableVoices.length) return;
   const prev = voiceSelect.value;
   voiceSelect.innerHTML = availableVoices
     .map((v, i) => `<option value="${i}">${v.name} (${v.lang})</option>`)
     .join('');
-  const bestIdx = availableVoices.findIndex((v) => /Natural|Neural|Google|Aria|Zira|Samantha/i.test(v.name));
+  const bestIdx = availableVoices.findIndex((v) => v.lang.startsWith('hi') || /Natural|Neural|Google|Aria|Zira|Samantha/i.test(v.name));
   voiceSelect.value = prev || (bestIdx >= 0 ? String(bestIdx) : '0');
 }
 if ('speechSynthesis' in window) {
