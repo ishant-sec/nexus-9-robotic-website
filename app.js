@@ -1070,8 +1070,14 @@ const solarCanvas = document.getElementById('solarCanvas');
 if (solarCanvas) {
   const sScene = new THREE.Scene();
   const sCam = new THREE.PerspectiveCamera(45, solarCanvas.clientWidth / solarCanvas.clientHeight, 0.1, 100);
-  sCam.position.set(0, 3.8, 7.8);
+  sCam.position.set(0, 4.2, window.innerWidth < 768 ? 11.5 : 8.8);
   sCam.lookAt(0, 0, 0);
+  window.addEventListener('resize', () => {
+    if (!solarCanvas.parentElement) return;
+    sCam.aspect = solarCanvas.clientWidth / solarCanvas.clientHeight;
+    sCam.updateProjectionMatrix();
+    sRen.setSize(solarCanvas.clientWidth, solarCanvas.clientHeight);
+  });
 
   const sRen = new THREE.WebGLRenderer({ canvas: solarCanvas, alpha: true, antialias: true });
   sRen.setSize(solarCanvas.clientWidth, solarCanvas.clientHeight);
