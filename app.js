@@ -1,15 +1,19 @@
-// White Theme Curtain Toggle
-const themeBtn = document.getElementById('themeToggleBtn');
+// Hanging Pull-Cord (Taar) Theme Toggle with Curtain
+const themeCord = document.getElementById('themeCord');
 const curtain = document.getElementById('themeCurtain');
-if (themeBtn && curtain) {
-  themeBtn.addEventListener('click', () => {
+if (themeCord && curtain) {
+  themeCord.addEventListener('click', () => {
+    if (navigator.vibrate) navigator.vibrate([40, 20, 40]);
+    playHapticBuzz();
+    themeCord.classList.add('pulled');
     curtain.classList.add('active');
     setTimeout(() => {
       document.body.classList.toggle('light-theme');
-      const isLight = document.body.classList.contains('light-theme');
-      themeBtn.textContent = isLight ? '🌙 Dark Theme' : '☀️ White Theme';
     }, 220);
-    setTimeout(() => curtain.classList.remove('active'), 480);
+    setTimeout(() => {
+      themeCord.classList.remove('pulled');
+      curtain.classList.remove('active');
+    }, 480);
   });
 }
 
