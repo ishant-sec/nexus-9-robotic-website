@@ -384,13 +384,17 @@ body {
 }
 .space-moon {
   position: absolute;
-  top: 24px;
-  right: 28px;
-  width: 72px;
-  height: 72px;
+  top: 22px;
+  right: 26px;
+  width: 82px;
+  height: 82px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #f8fafc, #cbd5e1 60%, #64748b);
-  box-shadow: 0 0 28px rgba(226, 232, 240, 0.45), inset -10px -8px 16px rgba(15, 23, 42, 0.35);
+  background:
+    radial-gradient(circle at 28% 35%, rgba(100, 116, 139, 0.45) 0%, transparent 14%),
+    radial-gradient(circle at 62% 58%, rgba(71, 85, 105, 0.4) 0%, transparent 18%),
+    radial-gradient(circle at 45% 22%, rgba(100, 116, 139, 0.3) 0%, transparent 10%),
+    radial-gradient(circle at 30% 28%, #f8fafc, #cbd5e1 55%, #475569 92%);
+  box-shadow: 0 0 36px rgba(226, 232, 240, 0.38), inset -14px -12px 22px rgba(2, 6, 23, 0.65);
   pointer-events: none;
   z-index: 0;
 }
