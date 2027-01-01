@@ -1089,41 +1089,128 @@ if (solarCanvas) {
   }
   window.addEventListener('resize', resizeSolar);
 
-  sScene.add(new THREE.AmbientLight(0xffffff, 0.35));
-  const sunLight = new THREE.PointLight(0xffdd88, 3, 40);
+  sScene.add(new THREE.AmbientLight(0xffffff, 0.08));
+  const sunLight = new THREE.PointLight(0xfff5d6, 4.5, 50);
   sScene.add(sunLight);
 
-  const sun = new THREE.Mesh(
-    new THREE.SphereGeometry(1.1, 32, 32),
-    new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
-  );
-  sScene.add(sun);
+  function makeTex(fn) {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 128;
+    fn(c.getContext('2d'), 256, 128);
+    return new THREE.CanvasTexture(c);
+  }
 
+  const earthTex = makeTex((ctx, w, h) => {
+    ctx.fillStyle = '#0f3d7a'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#2d6a4f';
+    for (let i = 0; i < 18; i++) {
+      ctx.beginPath();
+      ctx.ellipse(Math.random() * w, Math.random() * h, 14 + Math.random() * 24, 8 + Math.random() * 14, Math.random(), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = 'rgba(255,255,255,0.28)';
+    for (let i = 0; i < 14; i++) {
+      ctx.fillRect(Math.random() * w, Math.random() * h, 25 + Math.random() * 35, 3);
+    }
+  });
+
+  const marsTex = makeTex((ctx, w, h) => {
+    ctx.fillStyle = '#b44424'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(90,25,10,0.45)';
+    for (let i = 0; i < 24; i++) {
+      ctx.beginPath();
+      ctx.arc(Math.random() * w, Math.random() * h, 4 + Math.random() * 10, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+
+  const saturnTex = makeTex((ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, '#d4a373'); g.addColorStop(0.3, '#e9c46a'); g.addColorStop(0.6, '#c9965b'); g.addColorStop(1, '#e9c46a');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  });
+
+  const solarSystem = new THREE.Group();
+  sScene.add(solarSystem);
+
+  const sun = new THREE.Mesh(
+    new THREE.SphereGeometry(1.05, 32, 32),
+    new THREE.MeshBasicMaterial({ color: 0xffb703 })
+  );
+  const corona = new THREE.Mesh(
+    new THREE.SphereGeometry(1.28, 32, 32),
+    new THREE.MeshBasicMaterial({ color: 0xfb8500, transparent: true, opacity: 0.22 })
+  );
+  solarSystem.add(sun, corona);
+
+  function addOrbitLine(radius) {
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(radius - 0.012, radius + 0.012, 64),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.18, side: THREE.DoubleSide })
+    );
+    ring.rotation.x = Math.PI / 2;
+    solarSystem.add(ring);
+  }
+
+  addOrbitLine(2.8);
   const earthOrbit = new THREE.Group();
   const earth = new THREE.Mesh(
-    new THREE.SphereGeometry(0.45, 28, 28),
-    new THREE.MeshStandardMaterial({ color: 0x2563eb, emissive: 0x064e3b, emissiveIntensity: 0.35, roughness: 0.4 })
+    new THREE.SphereGeometry(0.45, 32, 32),
+    new THREE.MeshStandardMaterial({ map: earthTex, roughness: 0.65, metalness: 0.05 })
   );
-  earth.position.set(3.0, 0, 0);
-  const moon = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 16), new THREE.MeshStandardMaterial({ color: 0xcbd5e1 }));
-  moon.position.set(3.75, 0.1, 0);
-  earthOrbit.add(earth, moon);
-  sScene.add(earthOrbit);
+  earth.position.set(2.8, 0, 0);
+  const earthAtmo = new THREE.Mesh(
+    new THREE.SphereGeometry(0.49, 24, 24),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.18 })
+  );
+  earthAtmo.position.copy(earth.position);
+  const moon = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 16), new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.9 }));
+  moon.position.set(3.55, 0.08, 0);
+  earthOrbit.add(earth, earthAtmo, moon);
+  solarSystem.add(earthOrbit);
 
+  addOrbitLine(4.2);
   const marsOrbit = new THREE.Group();
-  const mars = new THREE.Mesh(new THREE.SphereGeometry(0.32, 24, 24), new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.6 }));
-  mars.position.set(4.5, 0, 0);
+  const mars = new THREE.Mesh(
+    new THREE.SphereGeometry(0.32, 28, 28),
+    new THREE.MeshStandardMaterial({ map: marsTex, roughness: 0.85 })
+  );
+  mars.position.set(4.2, 0, 0);
   marsOrbit.add(mars);
-  sScene.add(marsOrbit);
+  solarSystem.add(marsOrbit);
 
+  addOrbitLine(5.9);
   const saturnOrbit = new THREE.Group();
-  const saturn = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 24), new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.5 }));
-  saturn.position.set(6.2, 0, 0);
-  const ring = new THREE.Mesh(new THREE.RingGeometry(0.75, 1.05, 32), new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide }));
-  ring.rotation.x = Math.PI / 2.3;
-  ring.position.copy(saturn.position);
-  saturnOrbit.add(saturn, ring);
-  sScene.add(saturnOrbit);
+  const saturnGroup = new THREE.Group();
+  saturnGroup.position.set(5.9, 0, 0);
+  saturnGroup.rotation.z = 0.42;
+  const saturn = new THREE.Mesh(
+    new THREE.SphereGeometry(0.52, 28, 28),
+    new THREE.MeshStandardMaterial({ map: saturnTex, roughness: 0.7 })
+  );
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(0.7, 1.05, 48),
+    new THREE.MeshStandardMaterial({ color: 0xe9c46a, transparent: true, opacity: 0.55, side: THREE.DoubleSide, roughness: 0.8 })
+  );
+  ring.rotation.x = Math.PI / 2;
+  saturnGroup.add(saturn, ring);
+  saturnOrbit.add(saturnGroup);
+  solarSystem.add(saturnOrbit);
+
+  // Interactive Drag & Clamped Zoom on Solar System
+  let sDrag = false, sPrev = { x: 0, y: 0 };
+  solarCanvas.addEventListener('pointerdown', (e) => { sDrag = true; sPrev = { x: e.clientX, y: e.clientY }; });
+  window.addEventListener('pointerup', () => (sDrag = false));
+  window.addEventListener('pointermove', (e) => {
+    if (!sDrag) return;
+    solarSystem.rotation.y += (e.clientX - sPrev.x) * 0.008;
+    solarSystem.rotation.x = Math.max(-0.6, Math.min(0.6, solarSystem.rotation.x + (e.clientY - sPrev.y) * 0.006));
+    sPrev = { x: e.clientX, y: e.clientY };
+  });
+  solarCanvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    sCam.position.z = Math.max(6, Math.min(15, sCam.position.z + e.deltaY * 0.008));
+  }, { passive: false });
 
   // Little Stars in Solar System
   const sStarGeo = new THREE.BufferGeometry();
