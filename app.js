@@ -135,9 +135,18 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
 camera.position.set(0, 0.8, window.innerWidth < 768 ? 8.2 : 6.0);
 
-const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(canvas.clientWidth, canvas.clientHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+// 3D Starfield Particles
+const starGeo = new THREE.BufferGeometry();
+const starCount = 180;
+const starPos = new Float32Array(starCount * 3);
+for (let i = 0; i < starCount * 3; i++) starPos[i] = (Math.random() - 0.5) * 22;
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x00f3ff, size: 0.06 }));
+scene.add(stars);
 
 // Lights
 const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
@@ -560,15 +569,90 @@ document.querySelectorAll('.select-robot').forEach((btn) => {
   });
 });
 
+let voicePitch = 1.0;
+const pitchSlider = document.getElementById('pitchSlider');
+if (pitchSlider) {
+  pitchSlider.addEventListener('input', (e) => {
+    voicePitch = parseFloat(e.target.value);
+    document.getElementById('pitchVal').textContent = `${voicePitch.toFixed(1)}x`;
+  });
+}
+
 // Voice Synthesis
 function speak(text) {
   if (!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
   utter.rate = 1.05;
-  utter.pitch = 0.95;
+  utter.pitch = voicePitch;
   window.speechSynthesis.speak(utter);
 }
+
+// Sci-Fi Sound Effect
+function playSciFiChime(freq = 520) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(freq * 1.5, audioCtx.currentTime + 0.14);
+    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.16);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.17);
+  } catch (e) {}
+}
+
+// Robot Selfie, Battery Charge & Dance Party
+const btnSelfie = document.getElementById('btnSelfie');
+if (btnSelfie) {
+  btnSelfie.addEventListener('click', () => {
+    playSciFiChime(660);
+    const link = document.createElement('a');
+    link.download = 'nexus-9-selfie.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+}
+const btnCharge = document.getElementById('btnCharge');
+if (btnCharge) {
+  btnCharge.addEventListener('click', () => {
+    playSciFiChime(440);
+    spawnEmoji('⚡', 5);
+    const bat = document.getElementById('statBattery');
+    if (bat) bat.textContent = '100%';
+    statusEl.textContent = 'FULLY CHARGED ⚡';
+  });
+}
+const btnParty = document.getElementById('btnParty');
+if (btnParty) {
+  btnParty.addEventListener('click', () => {
+    playSciFiChime(580);
+    activeEmote = 'dance';
+    spawnEmoji('🎉', 6);
+    statusEl.textContent = 'DANCE PARTY MODE 🎉';
+    const cBtn = document.getElementById('cSpin');
+    if (cBtn) cBtn.click();
+  });
+}
+
+// Project Details Modal
+const pModal = document.getElementById('projectModal');
+const pTitle = document.getElementById('projectModalTitle');
+const pDesc = document.getElementById('projectModalDesc');
+const pClose = document.getElementById('closeProjectModal');
+document.querySelectorAll('.project-card').forEach((card) => {
+  card.addEventListener('click', () => {
+    if (pTitle) pTitle.textContent = card.dataset.title;
+    if (pDesc) pDesc.textContent = card.dataset.desc;
+    if (pModal) pModal.classList.remove('hidden');
+  });
+});
+if (pClose && pModal) pClose.addEventListener('click', () => pModal.classList.add('hidden'));
 
 document.getElementById('voiceWelcomeBtn').addEventListener('click', () => {
   speak('Welcome to NEXUS 9 Robotics. All systems are online and ready for your command.');

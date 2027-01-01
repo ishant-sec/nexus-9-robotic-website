@@ -9,7 +9,7 @@
   <meta property="og:description" content="Interactive 3D robot website built with HTML, CSS, JavaScript and Three.js — AI chat, voice commands, robot controls and emotes." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ishant-sec.github.io/nexus-9-robotic-website/" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
@@ -138,10 +138,17 @@
           <button id="btnWave" class="btn-purple">👋 Wave Arms</button>
           <button id="btnJump" class="btn-outline">⚡ Hover Boost</button>
           <button id="btnReset" class="btn-outline">🔁 Reset Pose</button>
+          <button id="btnSelfie" class="btn-outline">📸 Robot Selfie</button>
+          <button id="btnCharge" class="btn-outline">🔋 Charge 100%</button>
+          <button id="btnParty" class="btn-purple">🎉 Dance Party</button>
         </div>
         <div class="slider-group">
           <label for="speedSlider">Rotation Speed: <span id="speedVal">1.0x</span></label>
           <input type="range" id="speedSlider" min="0" max="3" step="0.1" value="1" />
+        </div>
+        <div class="slider-group">
+          <label for="pitchSlider">Voice Pitch: <span id="pitchVal">1.0x</span></label>
+          <input type="range" id="pitchSlider" min="0.5" max="1.8" step="0.1" value="1.0" />
         </div>
       </div>
       <div class="glass-card telemetry">
@@ -158,17 +165,20 @@
   <section id="projects" class="section">
     <h2 class="section-title">🚀 Robotics <span>Projects</span></h2>
     <div class="grid-3">
-      <div class="glass-card">
+      <div class="glass-card project-card" data-title="Autonomous Swarm" data-desc="Decentralized multi-agent coordination using mesh networking, LiDAR SLAM, and collision-free path planning.">
         <h3>Autonomous Swarm <span class="badge-sim">CONCEPT</span></h3>
         <p>Multi-agent coordination using decentralized mesh networking and SLAM.</p>
+        <button class="btn-outline">View Details</button>
       </div>
-      <div class="glass-card">
+      <div class="glass-card project-card" data-title="Neural Prosthetics" data-desc="EMG-controlled bionic limbs with real-time tactile pressure sensors and sub-15ms closed-loop feedback.">
         <h3>Neural Prosthetics <span class="badge-sim">CONCEPT</span></h3>
         <p>EMG-controlled bionic limbs with real-time tactile feedback loops.</p>
+        <button class="btn-outline">View Details</button>
       </div>
-      <div class="glass-card">
+      <div class="glass-card project-card" data-title="Mars Rover Sim" data-desc="Physics-accurate 6-wheel rocker-bogie suspension simulation with autonomous hazard avoidance in Three.js.">
         <h3>Mars Rover Sim <span class="badge-sim">CONCEPT</span></h3>
         <p>Physics-accurate terrain navigation and obstacle avoidance in Three.js.</p>
+        <button class="btn-outline">View Details</button>
       </div>
     </div>
   </section>
@@ -223,6 +233,15 @@
     </div>
   </section>
 
+  <!-- Project Details Modal -->
+  <div id="projectModal" class="modal hidden">
+    <div class="modal-content glass-card">
+      <span id="closeProjectModal" class="close-btn">&times;</span>
+      <h2 id="projectModalTitle">Project</h2>
+      <p id="projectModalDesc" style="margin-top: 10px; color: var(--muted); line-height: 1.6;"></p>
+    </div>
+  </div>
+
   <!-- Cutie Puppy Corner Widget -->
   <div id="cutiePuppy" class="cutie-puppy" title="Pet the cutie puppy!">
     <span class="puppy-icon">🐶</span>
@@ -233,6 +252,6 @@
     <p>© 2026 NEXUS-9 Robotics // Built with HTML, CSS, JS &amp; Three.js</p>
   </footer>
 
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>
