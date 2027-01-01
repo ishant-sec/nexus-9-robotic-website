@@ -150,6 +150,14 @@ html {
 body.quake {
   animation: btnVibrate 0.35s linear 3;
 }
+body.crt-mode::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0px, rgba(0, 0, 0, 0.18) 1px, transparent 1px, transparent 3px);
+  pointer-events: none;
+  z-index: 9990;
+}
 
 body {
   background-color: #050510;

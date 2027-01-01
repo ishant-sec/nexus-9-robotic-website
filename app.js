@@ -329,6 +329,18 @@ const holoShield = new THREE.Mesh(
 holoShield.visible = false;
 robot.add(holoShield);
 
+// Laser Eyes Beams
+const laserMat = new THREE.MeshBasicMaterial({ color: 0xff2a55 });
+const laserGeo = new THREE.CylinderGeometry(0.03, 0.03, 6, 8);
+const leftLaser = new THREE.Mesh(laserGeo, laserMat);
+leftLaser.rotation.x = Math.PI / 2;
+leftLaser.position.set(-0.26, 0.06, 3.8);
+const rightLaser = new THREE.Mesh(laserGeo, laserMat);
+rightLaser.rotation.x = Math.PI / 2;
+rightLaser.position.set(0.26, 0.06, 3.8);
+leftLaser.visible = rightLaser.visible = false;
+headGroup.add(leftLaser, rightLaser);
+
 // Controls State
 let autoRotate = true;
 let rotateSpeed = 1.0;
@@ -1021,3 +1033,19 @@ function trackFps() {
   requestAnimationFrame(trackFps);
 }
 trackFps();
+
+// Laser Eyes, Confetti & CRT Mode
+document.getElementById('btnLaser')?.addEventListener('click', () => {
+  const on = !leftLaser.visible;
+  leftLaser.visible = rightLaser.visible = on;
+  playSciFiChime(on ? 880 : 300);
+  statusEl.textContent = on ? 'LASER EYES ON 🔥' : 'ONLINE // READY';
+});
+document.getElementById('btnConfetti')?.addEventListener('click', () => {
+  spawnEmoji('🎊', 8);
+  spawnEmoji('🎉', 6);
+  playSciFiChime(680);
+});
+document.getElementById('btnCRT')?.addEventListener('click', () => {
+  document.body.classList.toggle('crt-mode');
+});
